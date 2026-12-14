@@ -31,8 +31,11 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude='.*' --exclude='_site' --exclude='scripts' --exclude='*.md' ./ _site/
+          # New addresses for the stylesheets and script on every publish, so phones never keep old ones.
+          v=${GITHUB_SHA::8}
+          find _site -name '*.html' -exec sed -i -E "s#(href|src)=\"(/?)(site\.css|tokens\.css|site\.js)\"#\1=\"\2\3?v=$v\"#g" {} +
       - name: Fill in the GitHub numbers
-        run: python3 scripts/github-stats.py _site
+        run: python3 scripts/github-stats.py _site && python3 scripts/fun-stats.py _site
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
