@@ -6,7 +6,7 @@ Pages mark where the numbers go with a comment:
   <!--stats:ZomBeatz/Zomello-->           a full row (app pages)
   <!--stats-compact:ZomBeatz/Zomello-->   one short line (home page)
 A number only shows once it's worth showing (see SHOW_FROM). The version and release date always
-show. If GitHub can't be reached, the comments stay and nothing shows, so the site still publishes.
+show. If GitHub can't be reached, an empty spot is left for site.js to fill, and the site still publishes.
 
 Usage: python3 scripts/github-stats.py _site
 """
@@ -66,7 +66,7 @@ def full_row(repo, s):
     if s["forks"] >= SHOW_FROM["forks"]:
         items.append(f'<a href="{gh}/forks">{ICON["fork"]}<b>{nice_num(s["forks"])}</b> forks</a>')
     if s["license"] and s["license"] != "NOASSERTION":
-        items.append(f'<a href="{gh}">Open source · {html.escape(s["license"])} license</a>')
+        items.append(f'<a class="stat-license" href="{gh}">Open source · {html.escape(s["license"])} license</a>')
     return f'<ul class="stats" aria-label="On GitHub" data-repo="{repo}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else ""
 
 def compact(repo, s):
@@ -99,6 +99,9 @@ def main(folder):
             app_id = APP_IDS.get(repo)
             if app_id and s["version"]:
                 text = text.replace(f'"@id": "{app_id}",', f'"@id": "{app_id}",\n "softwareVersion": "{s["version"]}",\n "dateModified": "{s["released"]}",', 1)
+        # Any app GitHub didn't answer for: an empty spot that site.js fills in live.
+        text = re.sub(r"<!--stats:([\w.-]+/[\w.-]+)-->", r'<ul class="stats" aria-label="On GitHub" data-repo="\1"></ul>', text)
+        text = re.sub(r"<!--stats-compact:([\w.-]+/[\w.-]+)-->", r'<p class="stats-line" data-repo="\1"><a href="https://github.com/\1"></a></p>', text)
         if text != original:
             open(p, "w").write(text)
 

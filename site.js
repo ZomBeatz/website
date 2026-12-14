@@ -56,7 +56,7 @@
     if (s.stars >= SHOW_FROM.stars) items.push(`<a href="${gh}/stargazers">${ICON.star}<b>${num(s.stars)}</b> stars on GitHub</a>`);
     if (s.downloads >= SHOW_FROM.downloads) items.push(`<a href="${gh}/releases">${ICON.down}<b>${num(s.downloads)}</b> downloads</a>`);
     if (s.forks >= SHOW_FROM.forks) items.push(`<a href="${gh}/forks">${ICON.fork}<b>${num(s.forks)}</b> forks</a>`);
-    if (s.license) items.push(`<a href="${gh}">Open source · ${esc(s.license)} license</a>`);
+    if (s.license) items.push(`<a class="stat-license" href="${gh}">Open source · ${esc(s.license)} license</a>`);
     return items.map((i) => `<li>${i}</li>`).join("");
   }
   function compact(s) {

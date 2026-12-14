@@ -216,3 +216,37 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .app h3 a { color: inherit; text-decoration: none; }
 .app h3 a:hover { color: var(--zb-accent); }
 .app .more-link { margin-top: var(--zb-space-4); }
+
+/* ---------- App and guide pages on phones ---------- */
+@media (max-width: 860px) {
+  /* Screenshots: a row you swipe through, with the next one peeking in. */
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--zb-space-3);
+    margin: 0 calc(-1 * var(--zb-space-5)); padding: 0 var(--zb-space-5) var(--zb-space-2); scrollbar-width: none; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery figure { flex: 0 0 85%; scroll-snap-align: start; scroll-margin-left: var(--zb-space-5); }
+}
+@media (max-width: 640px) {
+  .page-hero .app-name { margin-bottom: var(--zb-space-3); }
+  .page-hero .app-name img { width: 44px; height: 44px; }
+  .page-hero .app-name b { font-size: 20px; }
+  /* Buttons: the main one across, the others side by side under it. */
+  .page-hero .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--zb-space-2); }
+  .page-hero .ctas .btn { justify-content: center; }
+  .page-hero .ctas .btn.primary, .page-hero .ctas .btn:last-child:nth-child(2) { grid-column: 1 / -1; }
+  .page-hero .platforms { font-size: 14px; margin-top: var(--zb-space-3); }
+  /* GitHub numbers: smaller, and the license only on bigger screens. */
+  .stats { gap: 6px; margin-top: var(--zb-space-3); }
+  .stats a { padding: 4px 10px; font-size: 13px; gap: 5px; }
+  .stats svg { width: 12px; height: 12px; }
+  .stats li:has(.stat-license) { display: none; }
+  .hero-shot { margin-top: var(--zb-space-5); }
+  /* Feature cards and "Where it runs": one panel with lines between, not a tall stack of cards. */
+  .grid.three, .runs { gap: 0; background: var(--zb-surface); border-radius: var(--zb-radius); box-shadow: var(--zb-shadow); }
+  .grid.three .tile, .runs li { background: none; box-shadow: none; border-radius: 0; padding: 14px 16px; }
+  .grid.three .tile + .tile, .runs li + li { border-top: 1px solid var(--zb-border); }
+  .band .runs { background: var(--zb-surface); }
+  .gallery { margin: 0 calc(-1 * var(--zb-space-4)); padding: 0 var(--zb-space-4) var(--zb-space-2); }
+  .gallery figure { scroll-margin-left: var(--zb-space-4); }
+}
+.stats:empty, .stats-line:has(a:empty) { display: none; }
+@media (max-width: 640px) { table.compare { min-width: 0; font-size: 14px; } .compare th, .compare td { padding: 10px; } }
