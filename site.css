@@ -293,3 +293,23 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .btn.learn { border-color: var(--zb-accent); color: var(--zb-accent); background: none; }
 .btn.learn:hover { background: var(--zb-accent-soft); }
 @media (max-width: 460px) { .beta-actions { flex-direction: column; } }
+
+/* Zomello: customizing section */
+.section-lede { color: var(--zb-text-2); font-size: 18px; max-width: 70ch; margin: 0 0 var(--zb-space-6); }
+.custom-row { display: grid; grid-template-columns: 7fr 5fr; gap: var(--zb-space-6); align-items: center; margin-bottom: var(--zb-space-7, 48px); }
+.custom-row:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+.custom-row:nth-of-type(even) figure { order: 2; }
+.custom-row figure { margin: 0; }
+.custom-row img { width: 100%; height: auto; border-radius: var(--zb-radius); box-shadow: var(--zb-shadow-lg); border: 1px solid var(--zb-border); }
+.custom-row h3 { font: 700 22px/1.25 var(--zb-font-brand); margin: 0 0 var(--zb-space-3); }
+.custom-row ul { margin: 0; padding-left: 1.1em; color: var(--zb-text-2); }
+.custom-row li { margin-bottom: 8px; }
+.custom-row li::marker { color: var(--zb-orange); }
+.custom-row strong { color: var(--zb-text); }
+.custom-foot { border-top: 1px solid var(--zb-border); padding-top: var(--zb-space-5); color: var(--zb-text-2); max-width: 80ch; }
+.custom-foot strong { color: var(--zb-text); }
+@media (max-width: 860px) {
+  .custom-row, .custom-row:nth-of-type(even) { grid-template-columns: 1fr; gap: var(--zb-space-4); margin-bottom: var(--zb-space-6); }
+  .custom-row:nth-of-type(even) figure { order: 0; }
+  .section-lede { font-size: 16px; }
+}
