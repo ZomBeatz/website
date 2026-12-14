@@ -16,14 +16,18 @@ Read this first in a new chat about the website, search and getting found.
   In Cloudflare, SSL mode "Full" (not "Flexible"), or turn the proxy off for those records.
 
 ## Done
-- First draft: `index.html`, `site.css`. Hero, the four apps (Zomello, Zom's HaRM, Zom's MRP,
+- Site: `index.html`, `site.css`. Hero, the four apps (Zomello, Zom's HaRM, Zom's MRP,
   Zom's Modzilla) with screenshots, demo, download and guide links, "How every app works",
-  contact, theme buttons. Not yet reviewed by the user, not yet pushed.
+  contact, theme buttons. Pushed to `ZomBeatz/website` (push over SSH, the remote is
+  git@github.com:ZomBeatz/website.git); live at https://zombeatz.github.io/website/.
+- Logo: the user's logo in `img/`. `logo.png` and `logo-large.png` are the original colors (light
+  backgrounds, structured data). `logo-on-dark.png` is the header version: only the black
+  "ZomBeatz" wordmark turned white, everything else in original colors. The user chose this over
+  a fully inverted version, lighter gray headphones, and a white outline.
 - Guide site (docs.zombeatzmedia.com, repo zombeatz-docs): sitemap, robots.txt, canonical
   links, link previews, clearer Zomello title (commit d0e8697).
 
 ## Waiting on the user
-- Create the `website` repository and turn on Pages (above).
 - A list of the services they offer, to add a Services section. Also whether to show
   Project-ECHELON and remade.wiki (both on the ZomBeatz GitHub).
 - Fix or switch the zombeatzmedia.com DNS (Claude gives the exact records).
