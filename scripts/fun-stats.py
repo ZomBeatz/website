@@ -25,6 +25,31 @@ NOT_DOWNLOADS = re.compile(r"\.(sig|json|txt|sha256|blockmap|yml)$", re.I)
 SYSTEMS = ["Windows", "Linux", "Android", "Mac", "Docker", "Other"]
 
 
+def count(url):
+    """How many items a GitHub list has, from one request (the last page number in its Link header)."""
+    headers = {"User-Agent": "zombeatzmedia-site", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    with urllib.request.urlopen(urllib.request.Request(url + "&per_page=1", headers=headers), timeout=20) as r:
+        m = re.search(r'[?&]page=(\d+)>; rel="last"', r.headers.get("Link", ""))
+        return int(m.group(1)) if m else len(json.loads(r.read().decode()))
+
+
+def bars(rows, total, wide=False, unit="downloads"):
+    """A list of bars, one series in one color, each labeled with its value."""
+    top = max((n for _, n in rows), default=1) or 1
+    out = [f'<div class="bars{" wide" if wide else ""}" role="list">']
+    for label, n in rows:
+        pct = round(100 * n / total) if total else 0
+        tip = f"{label}: {fmt(n)} {unit}, {pct}% of all"
+        out.append(f'  <div class="bar" role="listitem" tabindex="0" data-tip="{html.escape(tip)}">'
+                   f'<span class="bar-name">{html.escape(label)}</span>'
+                   f'<span class="bar-track"><span class="bar-fill" style="width:{max(1.5, 100 * n / top):.1f}%"></span></span>'
+                   f'<span class="bar-value">{fmt(n)} <small>{pct}%</small></span></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def get(url, api=True):
     headers = {"User-Agent": "zombeatzmedia-site"}
     if api:
@@ -106,12 +131,18 @@ def collect():
         if name == "Zomello":
             zomello_servers += pulls
         by_system["Docker"] += pulls
+        since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            changes = count(f"https://api.github.com/repos/{repo}/commits?since={since}")
+        except Exception as e:
+            print(f"Couldn't count changes for {repo}: {e}", file=sys.stderr)
+            changes = None
         latest = next((r for r in rels if not r["prerelease"]), rels[0] if rels else None)
         apps.append({
             "name": name, "page": page, "repo": repo, "downloads": downloads + pulls, "pulls": pulls,
             "stars": info["stargazers_count"], "forks": info["forks_count"], "releases": len(rels),
             "latest": latest["tag_name"].lstrip("v") if latest else None,
-            "first": min((r["published_at"] for r in rels), default=None),
+            "first": min((r["published_at"] for r in rels), default=None), "changes": changes,
         })
     return by_system, files, apps, releases_all, zomello_servers
 
@@ -130,30 +161,37 @@ def render(by_system, files, apps, releases_all, zomello_servers):
 
     # Downloads by system: one series, so one color, bars sorted biggest first, each labeled.
     rows = sorted(((s, n) for s, n in by_system.items() if n), key=lambda x: -x[1])
-    top = max((n for _, n in rows), default=1)
     all_dl = sum(n for _, n in rows) or 1
     out.append('<section class="section" aria-labelledby="systems"><h2 id="systems">Downloads by system</h2>')
     out.append('<p class="section-lede">Every app, every version. Docker counts the server images pulled.</p>')
-    out.append('<div class="bars" role="list">')
-    for s, n in rows:
-        pct = round(100 * n / all_dl)
-        tip = f"{s}: {fmt(n)} downloads, {pct}% of all"
-        out.append(f'  <div class="bar" role="listitem" tabindex="0" data-tip="{html.escape(tip)}">'
-                   f'<span class="bar-name">{s}</span>'
-                   f'<span class="bar-track"><span class="bar-fill" style="width:{max(1.5, 100 * n / top):.1f}%"></span></span>'
-                   f'<span class="bar-value">{fmt(n)} <small>{pct}%</small></span></div>')
-    out.append("</div></section>")
+    out.append(bars(rows, all_dl))
+    out.append("</section>")
+
+    # The most downloaded files.
+    top_files = sorted(files.items(), key=lambda x: -x[1])[:8]
+    out.append('<section class="section" aria-labelledby="files"><h2 id="files">The most downloaded files</h2>')
+    out.append('<p class="section-lede">Which way people like to install. Docker pulls aren\'t files, so they\'re not in this one.</p>')
+    out.append(bars([(f"{a} {w}" if not w.startswith(a) else w, n) for (a, w), n in top_files], sum(files.values()), wide=True))
+    out.append("</section>")
+
+    # Zomello, version by version (newest first).
+    zv = sorted((r for r in releases_all if r[1] == "Zomello"), key=lambda r: r[3], reverse=True)
+    if len(zv) > 1:
+        out.append('<section class="section" aria-labelledby="versions"><h2 id="versions">Zomello, version by version</h2>')
+        out.append('<p class="section-lede">Downloads of each version, newest first. Newer versions have had less time to catch up.</p>')
+        out.append(bars([(v, dl) for dl, _, v, _ in zv], sum(r[0] for r in zv)))
+        out.append("</section>")
 
     # Each app, as a table (this is also the chart's numbers in table form).
     out.append('<section class="section" aria-labelledby="apps-table"><h2 id="apps-table">Each app</h2>')
     out.append('<div class="table-wrap"><table class="compare stats-table"><thead><tr><th scope="col">App</th>'
                '<th scope="col">Downloads</th><th scope="col">Stars</th><th scope="col">Forks</th>'
-               '<th scope="col">Versions</th><th scope="col">Latest</th><th scope="col">First release</th></tr></thead><tbody>')
+               '<th scope="col">Versions</th><th scope="col">Latest</th><th scope="col">First release</th><th scope="col">Changes, last 30 days</th></tr></thead><tbody>')
     for a in apps:
         out.append(f'<tr><th scope="row"><a href="{a["page"]}">{html.escape(a["name"])}</a></th>'
                    f'<td>{fmt(a["downloads"])}</td><td>{fmt(a["stars"])}</td><td>{fmt(a["forks"])}</td>'
                    f'<td>{a["releases"]}</td><td>{html.escape(a["latest"] or "Not yet")}</td>'
-                   f'<td>{day(a["first"]) if a["first"] else "Not yet"}</td></tr>')
+                   f'<td>{day(a["first"]) if a["first"] else "Not yet"}</td><td>{fmt(a["changes"]) if a["changes"] is not None else "?"}</td></tr>')
     sys_rows = "".join(f"<tr><th scope=\"row\">{s}</th><td>{fmt(n)}</td><td>{round(100 * n / all_dl)}%</td></tr>" for s, n in rows)
     out.append("</tbody></table></div>")
     out.append(f'<details class="as-table"><summary>Downloads by system as a table</summary><div class="table-wrap"><table class="compare">'
@@ -180,6 +218,9 @@ def render(by_system, files, apps, releases_all, zomello_servers):
     if by_system.get("Linux") and by_system.get("Windows"):
         lead, other = ("Linux", "Windows") if by_system["Linux"] >= by_system["Windows"] else ("Windows", "Linux")
         facts.append(f"{lead} downloads are ahead of {other}: <b>{fmt(by_system[lead])}</b> to {fmt(by_system[other])}.")
+    changes = sum(a["changes"] or 0 for a in apps)
+    if changes:
+        facts.append(f"<b>{fmt(changes)}</b> changes to the apps' code in the last 30 days, all out in the open on GitHub.")
     if facts:
         out.append('<section class="section" aria-labelledby="facts"><h2 id="facts">Fun facts</h2><ul class="fun-facts">')
         out += [f"<li>{f}</li>" for f in facts]
@@ -188,17 +229,33 @@ def render(by_system, files, apps, releases_all, zomello_servers):
     return "\n".join(out)
 
 
+def zomello_strip(by_system, files, apps, releases_all, zomello_servers):
+    z = next(a for a in apps if a["name"] == "Zomello")
+    tiles = [(fmt(z["downloads"]), "downloads"), (fmt(zomello_servers), "Zomello Servers"),
+             (fmt(z["releases"]), "versions so far"), (fmt(z["stars"]), "stars on GitHub")]
+    cells = "".join(f'<div class="number"><b>{b}</b><span>{t}</span></div>' for b, t in tiles)
+    return (f'<section class="section wrap" aria-labelledby="so-far"><h2 id="so-far">Zomello so far</h2>'
+            f'<div class="numbers">{cells}</div>'
+            f'<a class="more-link" href="/stats/">More numbers: systems, versions and fun facts ›</a></section>')
+
+
 def main(site):
     path = os.path.join(site, "stats", "index.html")
     text = open(path).read()
     if "<!--funstats-->" not in text:
         return
+    zpath = os.path.join(site, "zomello", "index.html")
     try:
-        block = render(*collect())
+        data = collect()
+        block, strip = render(*data), zomello_strip(*data)
     except Exception as e:
         print(f"Couldn't get the numbers from GitHub: {e}", file=sys.stderr)
         block = '<p class="notice">The numbers are taking a break. See them on <a href="https://github.com/ZomBeatz">GitHub</a>.</p>'
+        strip = ""
     open(path, "w").write(text.replace("<!--funstats-->", block))
+    if os.path.exists(zpath):
+        z = open(zpath).read()
+        open(zpath, "w").write(z.replace("<!--zomello-numbers-->", strip))
 
 
 if __name__ == "__main__":

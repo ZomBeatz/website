@@ -383,3 +383,10 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .wheel-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--zb-text-3, #8a90a0); opacity: .5; transition: width .2s, opacity .2s; }
 .wheel-dots button[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--zb-accent); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .wheel-track { scroll-behavior: auto; } .wheel-dots button::before { transition: none; } }
+.bars.wide .bar { grid-template-columns: 230px 1fr 110px; }
+@media (max-width: 640px) {
+  .bars.wide .bar { grid-template-columns: 1fr 88px; row-gap: 4px; }
+  .bars.wide .bar-name { grid-column: 1 / -1; }
+}
+#so-far + .numbers, .section .numbers { margin-top: var(--zb-space-4); }
+.section .numbers + .more-link { display: inline-block; margin-top: var(--zb-space-4); }
