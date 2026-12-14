@@ -70,14 +70,14 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "url": "https://zombeatzmedia.com/harm/",
-     "name": "Zom's HaRM"
+     "url": "https://zombeatzmedia.com/modzilla/",
+     "name": "Zom's Modzilla"
     },
     {
      "@type": "ListItem",
      "position": 3,
-     "url": "https://zombeatzmedia.com/modzilla/",
-     "name": "Zom's Modzilla"
+     "url": "https://zombeatzmedia.com/harm/",
+     "name": "Zom's HaRM"
     }
    ]
   }
@@ -96,11 +96,11 @@
     <nav aria-label="Main">
       <details class="menu">
         <summary>Apps</summary>
-        <div class="menu-panel">
-          <a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a>
-          <a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a>
-          <a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a>
-        </div>
+        <div class="menu-panel"><!--apps-->
+          <!--app:zomello--><a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a><!--/app:zomello-->
+          <!--app:modzilla--><a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a><!--/app:modzilla-->
+          <!--app:harm--><a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a><!--/app:harm-->
+        <!--/apps--></div>
       </details>
       <a href="https://docs.zombeatzmedia.com/">Guides</a>
       <a href="https://github.com/ZomBeatz">GitHub</a>
@@ -131,6 +131,8 @@
     <h2 id="apps-title">The apps</h2>
     <aside class="notice" aria-label="Still in development"><b>Still in development.</b> Every app here is ready to use and gets better with each version, but some features are still being finished and things can change between versions. Keep a backup of anything important, and <a href="#contact">tell us what you find</a>.</aside>
 
+    <!--apps-->
+    <!--app:zomello-->
     <article class="app" id="zomello">
       <div class="app-text">
         <div class="app-name"><img src="img/zomello-icon.svg" alt="" width="48" height="48"><h3><a href="/zomello/">Zomello</a></h3></div>
@@ -160,35 +162,9 @@
         </div>
       </div>
     </article>
+    <!--/app:zomello-->
 
-    <article class="app" id="harm">
-      <div class="app-text">
-        <div class="app-name"><img src="img/harm-icon.svg" alt="" width="48" height="48"><h3><a href="/harm/">Zom's HaRM</a></h3></div>
-        <p class="app-what">Home lab hardware and rack manager</p>
-        <p>Everything in your home lab in one place: where each device lives, what's inside it, how it's cabled and networked, and how to log in. Spare parts, VMs, encrypted logins, and SSH, RDP and VNC built in.</p>
-        <p class="platforms">Windows · Linux · Docker · phone over your Wi‑Fi</p>
-        <!--stats-compact:ZomBeatz/Zoms-HaRM-->
-        <div class="app-links">
-          <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try the demo</a>
-          <a class="btn" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download</a>
-          <a class="btn learn" href="/harm/">Learn more <span aria-hidden="true">›</span></a>
-        </div>
-      </div>
-      <div class="wheel" role="region" aria-roledescription="carousel" aria-label="Zom&#x27;s HaRM pictures">
-        <div class="wheel-track" tabindex="0">
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="img/harm.webp" alt="A rack drawn in Zom&#x27;s HaRM, with servers and their drive bays" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Racks: every server and drive bay, front and back.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="img/harm/devices.webp" alt="Zom&#x27;s HaRM device list" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Devices: every machine with its status and specs.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="img/harm/network-ip-map.webp" alt="A network&#x27;s IP map in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Networks: what&#x27;s used and what&#x27;s free.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="img/harm/parts.webp" alt="Spare parts in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Spare parts: drives, memory and cards, and where they are.</figcaption></figure>
-        </div>
-        <div class="wheel-controls">
-          <button type="button" class="wheel-btn" data-dir="-1" aria-label="Previous picture">‹</button>
-          <div class="wheel-dots"></div>
-          <button type="button" class="wheel-btn" data-dir="1" aria-label="Next picture">›</button>
-        </div>
-      </div>
-    </article>
-
+    <!--app:modzilla-->
     <article class="app" id="modzilla">
       <div class="app-text">
         <div class="app-name"><img src="img/modzilla-icon.svg" alt="" width="48" height="48"><h3><a href="/modzilla/">Zom's Modzilla</a></h3></div>
@@ -216,6 +192,38 @@
         </div>
       </div>
     </article>
+    <!--/app:modzilla-->
+
+    <!--app:harm-->
+    <article class="app" id="harm">
+      <div class="app-text">
+        <div class="app-name"><img src="img/harm-icon.svg" alt="" width="48" height="48"><h3><a href="/harm/">Zom's HaRM</a></h3></div>
+        <p class="app-what">Home lab hardware and rack manager</p>
+        <p>Everything in your home lab in one place: where each device lives, what's inside it, how it's cabled and networked, and how to log in. Spare parts, VMs, encrypted logins, and SSH, RDP and VNC built in.</p>
+        <p class="platforms">Windows · Linux · Docker · phone over your Wi‑Fi</p>
+        <!--stats-compact:ZomBeatz/Zoms-HaRM-->
+        <div class="app-links">
+          <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try the demo</a>
+          <a class="btn" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download</a>
+          <a class="btn learn" href="/harm/">Learn more <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+      <div class="wheel" role="region" aria-roledescription="carousel" aria-label="Zom&#x27;s HaRM pictures">
+        <div class="wheel-track" tabindex="0">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="img/harm.webp" alt="A rack drawn in Zom&#x27;s HaRM, with servers and their drive bays" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Racks: every server and drive bay, front and back.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="img/harm/devices.webp" alt="Zom&#x27;s HaRM device list" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Devices: every machine with its status and specs.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="img/harm/network-ip-map.webp" alt="A network&#x27;s IP map in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Networks: what&#x27;s used and what&#x27;s free.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="img/harm/parts.webp" alt="Spare parts in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Spare parts: drives, memory and cards, and where they are.</figcaption></figure>
+        </div>
+        <div class="wheel-controls">
+          <button type="button" class="wheel-btn" data-dir="-1" aria-label="Previous picture">‹</button>
+          <div class="wheel-dots"></div>
+          <button type="button" class="wheel-btn" data-dir="1" aria-label="Next picture">›</button>
+        </div>
+      </div>
+    </article>
+    <!--/app:harm-->
+    <!--/apps-->
   </section>
 
   <section class="values" aria-labelledby="values-title">
@@ -240,17 +248,17 @@
 <footer class="foot">
   <div class="wrap">
     <nav class="foot-links" aria-label="All pages">
-      <div><h2>Apps</h2><ul>
-        <li><a href="/zomello/">Zomello</a></li>
-        <li><a href="/harm/">Zom's HaRM</a></li>
-        <li><a href="/modzilla/">Zom's Modzilla</a></li>
-      </ul></div>
-      <div><h2>Help with</h2><ul>
-        <li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
-        <li><a href="/zomello/microsoft-planner-alternative/">A Microsoft Planner alternative</a></li>
-        <li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li>
-        <li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li>
-      </ul></div>
+      <div><h2>Apps</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/">Zomello</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/">Zom's Modzilla</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/">Zom's HaRM</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
+      <div><h2>Help with</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/zomello/microsoft-planner-alternative/">A Microsoft Planner alternative</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
       <div><h2>More</h2><ul>
         <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
         <li><a href="/stats/">Stats</a></li>

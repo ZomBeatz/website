@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover, monitor and manage your home lab with Zom&#x27;s HaRM | ZomBeatz Media</title>
+<meta name="description" content="Zom&#x27;s HaRM finds devices on your network, shows what&#x27;s online with alerts, checks disks, updates and backups, and gets you into any machine with a terminal, files and one-click commands. Free.">
+<link rel="canonical" href="https://zombeatzmedia.com/harm/monitor-and-manage/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZomBeatz Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Discover, monitor and manage your home lab with Zom&#x27;s HaRM | ZomBeatz Media">
+<meta property="og:description" content="Zom&#x27;s HaRM finds devices on your network, shows what&#x27;s online with alerts, checks disks, updates and backups, and gets you into any machine with a terminal, files and one-click commands. Free.">
+<meta property="og:url" content="https://zombeatzmedia.com/harm/monitor-and-manage/">
+<meta property="og:image" content="https://zombeatzmedia.com/img/harm/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Let HaRM keep an eye on your home lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discover, monitor and manage your home lab with Zom&#x27;s HaRM | ZomBeatz Media">
+<meta name="twitter:description" content="Zom&#x27;s HaRM finds devices on your network, shows what&#x27;s online with alerts, checks disks, updates and backups, and gets you into any machine with a terminal, files and one-click commands. Free.">
+<meta name="twitter:image" content="https://zombeatzmedia.com/img/harm/social-card.png">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try { const t = localStorage.getItem("zb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://zombeatzmedia.com/harm/monitor-and-manage/#article",
+   "headline": "Let HaRM keep an eye on your home lab",
+   "description": "Zom's HaRM finds devices on your network, shows what's online with alerts, checks disks, updates and backups, and gets you into any machine with a terminal, files and one-click commands. Free.",
+   "url": "https://zombeatzmedia.com/harm/monitor-and-manage/",
+   "image": "https://zombeatzmedia.com/img/harm/social-card.png",
+   "author": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "about": {
+    "@id": "https://zombeatzmedia.com/harm/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://zombeatzmedia.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zom's HaRM",
+     "item": "https://zombeatzmedia.com/harm/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Discover, watch, manage",
+     "item": "https://zombeatzmedia.com/harm/monitor-and-manage/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does HaRM change anything on my machines?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Checking a machine only reads. HaRM changes something only when you press a button for it, like Install, Restart or an action you saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do alerts reach me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By ntfy (a notification on your phone), email or a webhook, when a device or service stops answering and when it's back. During quiet hours they're held and arrive together as one message."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does any of this need the cloud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. HaRM runs on your own computer or server, on your home network. Only the alerts you set up send a message out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my passwords safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Logins are encrypted with your master password and never sent to an AI service. A recovery code gets you back in if you forget the password."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it all free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every feature is free, with no paid version. HaRM is open source under the MIT license."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" title="ZomBeatz Media home">
+      <img src="/img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
+    </a>
+    <nav aria-label="Main">
+      <details class="menu">
+        <summary>Apps</summary>
+        <div class="menu-panel"><!--apps-->
+          <!--app:zomello--><a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a><!--/app:zomello-->
+          <!--app:modzilla--><a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a><!--/app:modzilla-->
+          <!--app:harm--><a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a><!--/app:harm-->
+        <!--/apps--></div>
+      </details>
+      <a href="https://docs.zombeatzmedia.com/">Guides</a>
+      <a href="https://github.com/ZomBeatz">GitHub</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span>›</span><a href="/harm/">Zom&#x27;s HaRM</a><span>›</span><b>Discover, watch, manage</b></nav>
+      <div class="app-name"><img src="/img/harm-icon.svg" alt="" width="56" height="56"><b>Zom&#x27;s HaRM</b></div>
+      <h1>Let HaRM keep an eye on your home lab</h1>
+      <p class="lede">Writing down your gear is only the start. HaRM can find what's on your network, tell you when something stops answering, check your servers' disks, updates and backups, and get you into any machine in a click. All of it free, on your own computer or server.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try it in your browser</a>
+        <a class="btn on-dark" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download HaRM</a>
+      </div>
+      <nav class="jump" aria-label="On this page"><a href="#discover">Discover</a><a href="#watch">Watch</a><a href="#get-in">Get in</a></nav>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="discover">
+    <h2 id="discover">Fill it in without typing</h2>
+    <p class="section-lede">Point HaRM at your network and your machines, and it brings in what it finds. You look over everything before it's saved.</p>
+
+    <div class="grid three">
+      <div class="tile"><h3>Your router's list</h3><p>Paste the connected devices or DHCP list from almost any router (pfSense, OPNsense, OpenWrt, Pi-hole, MikroTik and more), and HaRM picks out each address, MAC and name.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/discover#any-router">How it works ›</a></div>
+      <div class="tile"><h3>UniFi, Proxmox or a scan</h3><p>Bring in clients from a UniFi console, hosts, VMs and containers from Proxmox, or let HaRM scan a network itself.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/discover">How it works ›</a></div>
+      <div class="tile"><h3>Specs over SSH</h3><p>HaRM reads a machine's CPU, memory and drives over SSH, from the computer it runs on, or from a small script you run.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/import-specs">How it works ›</a></div>
+      <div class="tile"><h3>Scan labels</h3><p>Scan serials, part numbers and MACs with your phone's camera, and print QR labels that open the device.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/scanning-and-labels">How it works ›</a></div>
+      <div class="tile"><h3>New on the network</h3><p>Addresses HaRM doesn't know yet show up on the Status page, to add with a click or ignore if it's a visitor.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/status">How it works ›</a></div>
+      <div class="tile"><h3>Bitwarden logins</h3><p>Import logins from a Bitwarden or Vaultwarden export, matched to the devices they seem to be for.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/logins#bitwarden-and-vaultwarden">How it works ›</a></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="watch">
+    <div class="wrap">
+      <h2 id="watch">Know when something's wrong</h2>
+    <p class="section-lede">HaRM checks your devices and services every few minutes, and looks after your servers' health when you ask it to.</p>
+    <div class="custom-row">
+      <figure><img src="/img/harm/status.webp" alt="The Status page in Zom&#x27;s HaRM, with devices grouped by room and their last 24 hours" width="1280" height="800" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3>What's online</h3>
+        <ul>
+          <li>Every device with an address, grouped by room and in rack order, with its last 24 hours.</li>
+          <li>Services too, like Plex, Pi-hole or Proxmox's page, with whether each one answers.</li>
+          <li><strong>Alerts</strong> by ntfy, email or a webhook when something stops answering and when it's back, held during quiet hours if you like.</li>
+          <li>An uptime report for the last day, week or month, worst first, with each outage.</li>
+          <li>Wake-on-LAN for machines that are asleep.</li>
+        </ul>
+        <a class="more-link" href="https://docs.zombeatzmedia.com/harm/status">How it works ›</a>
+      </div>
+    </div>
+    <div class="custom-row">
+      <figure><img src="/img/harm/maintenance.webp" alt="The Maintenance page in Zom&#x27;s HaRM, with disks, updates and backups that need attention" width="1280" height="800" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3>Health, updates and backups</h3>
+        <ul>
+          <li>HaRM reads each Linux machine over SSH and lists what needs attention: a disk filling up, a drive starting to fail, a degraded ZFS pool or RAID array.</li>
+          <li>Waiting updates (apt, dnf, pacman or apk), how many are security fixes, and machines that need a restart.</li>
+          <li>The backups you ask it to watch, and how old the newest one is.</li>
+          <li>Install updates and restart from one page, with background checks if you want them.</li>
+        </ul>
+        <a class="more-link" href="https://docs.zombeatzmedia.com/harm/maintenance">How it works ›</a>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="tile"><h3>Power budget</h3><p>What each UPS, PDU and rack circuit is asked for, with a warning on Home at 80%.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/power">How it works ›</a></div>
+      <div class="tile"><h3>Virtual machines</h3><p>VMs and containers on their hosts, clusters, and how full each host is.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/virtual-and-clusters">How it works ›</a></div>
+      <div class="tile"><h3>Notes and tasks</h3><p>What you did and what's next, on each device, so the next fix is quicker than the last.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/notes-and-tasks">How it works ›</a></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="get-in">
+    <h2 id="get-in">Get into any machine</h2>
+    <p class="section-lede">Everything you need to work on a machine, signed in with the logins HaRM keeps encrypted.</p>
+    <div class="custom-row">
+      <figure><img src="/img/harm/services.webp" alt="The Services page in Zom&#x27;s HaRM, with a card for each web page and whether it answers" width="1280" height="800" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3>A start page for your home lab</h3>
+        <ul>
+          <li>Every web page and port on your devices as cards or a list, with whether each one answers.</li>
+          <li>Favorites, your own lists, and buttons of your own on each card.</li>
+          <li>Pages that only answer on their own machine, like Cockpit, opened through SSH.</li>
+          <li>A layout for each screen: small cards on a wall tablet, a list on your computer.</li>
+        </ul>
+        <a class="more-link" href="https://docs.zombeatzmedia.com/harm/services">How it works ›</a>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="tile"><h3>Terminal and files</h3><p>SSH and a file browser inside HaRM: upload, download, edit, and copy files to another machine.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/connect">How it works ›</a></div>
+      <div class="tile"><h3>Remote desktop and VNC</h3><p>A Remote Desktop file for Windows machines, the screen over VNC inside HaRM, and the Proxmox console.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/connect">How it works ›</a></div>
+      <div class="tile"><h3>One-click actions</h3><p>Save a command once, like quieting a server's fans or updating a Proxmox host, and run it with a click, or run one command on many machines.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/actions">How it works ›</a></div>
+      <div class="tile"><h3>Encrypted logins</h3><p>Passwords and 2FA codes encrypted with your master password, and one click to open an iDRAC, iLO or web page.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/logins">How it works ›</a></div>
+      <div class="tile"><h3>On your phone</h3><p>All of it on Android, iPhone and iPad over your Wi-Fi, for when you're standing at the rack.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/phones-and-tablets">How it works ›</a></div>
+      <div class="tile"><h3>Optional AI Assist</h3><p>Turn a photo of a label or a printed list into entries, only if you switch it on. Logins are never sent.</p><a class="more-link" href="https://docs.zombeatzmedia.com/harm/ai-assist">How it works ›</a></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="custom-foot"><strong>Start with the basics.</strong> HaRM works as a plain inventory from the first day. Discovery, checks, alerts and remote access are there when you want them, and every one is free.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Does HaRM change anything on my machines?</summary><p>Checking a machine only reads. HaRM changes something only when you press a button for it, like Install, Restart or an action you saved.</p></details>
+      <details><summary>How do alerts reach me?</summary><p>By ntfy (a notification on your phone), email or a webhook, when a device or service stops answering and when it's back. During quiet hours they're held and arrive together as one message.</p></details>
+      <details><summary>Does any of this need the cloud?</summary><p>No. HaRM runs on your own computer or server, on your home network. Only the alerts you set up send a message out.</p></details>
+      <details><summary>Are my passwords safe?</summary><p>Logins are encrypted with your master password and never sent to an AI service. A recovery code gets you back in if you forget the password.</p></details>
+      <details><summary>Is it all free?</summary><p>Yes. Every feature is free, with no paid version. HaRM is open source under the MIT license.</p></details>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more">
+    <h2 id="more">Keep reading</h2>
+    <div class="next">
+      <a class="card-link" href="/harm/"><img src="/img/harm-icon.svg" alt="" width="44" height="44"><span><b>Zom&#x27;s HaRM</b><small>The basics, with pictures</small></span></a>
+      <a class="card-link" href="https://docs.zombeatzmedia.com/harm/"><img src="/img/zombeatz-icon.svg" alt="" width="44" height="44"><span><b>The Zom&#x27;s HaRM guide</b><small>Step by step, with pictures</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="All pages">
+      <div><h2>Apps</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/">Zomello</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/">Zom's Modzilla</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/">Zom's HaRM</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
+      <div><h2>Help with</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/zomello/microsoft-planner-alternative/">A Microsoft Planner alternative</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
+        <li><a href="/stats/">Stats</a></li>
+        <li><a href="https://github.com/ZomBeatz">GitHub</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></div>
+    </nav>
+    <div class="foot-row">
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a><br><span class="dev-line">Our apps are in active development, so some features may still be unfinished.</span></p>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set="system">Match my computer</button>
+        <button type="button" data-set="light">Light</button>
+        <button type="button" data-set="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

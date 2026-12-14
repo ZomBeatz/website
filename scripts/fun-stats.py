@@ -3,7 +3,10 @@
 
     python3 scripts/fun-stats.py _site
 
-The page has a <!--funstats--> comment where the numbers go. Release downloads come from GitHub's
+The page has a <!--funstats--> comment where the numbers go, and each app page an
+<!--app-numbers:KEY--> comment for its own "so far" section. It also puts the apps in order of
+downloads everywhere they're listed: a list between <!--apps--> and <!--/apps--> has an item per
+app between <!--app:KEY--> and <!--/app:KEY-->, and those items are sorted, most downloaded first. Release downloads come from GitHub's
 API; Docker pulls of the server images come from each package's public page on GitHub.
 If GitHub can't be reached, the page says so and the rest of the site still publishes.
 Set GITHUB_TOKEN for a higher rate limit (the publish workflow does).
@@ -154,8 +157,8 @@ def render(by_system, files, apps, releases_all, zomello_servers):
     today = dt.date.today()
     out = []
     out.append('<div class="numbers">')
-    for big, small in [(fmt(total), "downloads of our apps"), (fmt(zomello_servers), "Zomello Servers downloaded"),
-                       (fmt(stars), "stars on GitHub"), (fmt(versions), "versions released")]:
+    for big, small in [(fmt(total), "Downloads of Our Apps"), (fmt(zomello_servers), "Zomello Servers Downloaded"),
+                       (fmt(stars), "Stars on GitHub"), (fmt(versions), "Versions Released")]:
         out.append(f'  <div class="number"><b>{big}</b><span>{small}</span></div>')
     out.append("</div>")
 
@@ -229,33 +232,84 @@ def render(by_system, files, apps, releases_all, zomello_servers):
     return "\n".join(out)
 
 
-def zomello_strip(by_system, files, apps, releases_all, zomello_servers):
-    z = next(a for a in apps if a["name"] == "Zomello")
-    tiles = [(fmt(z["downloads"]), "downloads"), (fmt(zomello_servers), "Zomello Servers"),
-             (fmt(z["releases"]), "versions so far"), (fmt(z["stars"]), "stars on GitHub")]
-    cells = "".join(f'<div class="number"><b>{b}</b><span>{t}</span></div>' for b, t in tiles)
-    return (f'<section class="section wrap" aria-labelledby="so-far"><h2 id="so-far">Zomello so far</h2>'
+def key(a):
+    return a["page"].strip("/")
+
+
+def app_strip(a, zomello_servers):
+    """An app page's "so far" section: up to four numbers, leaving out ones too small to say much."""
+    tiles = [(fmt(a["downloads"]), "Downloads")]
+    if a["name"] == "Zomello":
+        tiles.append((fmt(zomello_servers), "Zomello Servers"))
+    if a["releases"] > 1:
+        tiles.append((fmt(a["releases"]), "Versions So Far"))
+    if a["stars"] >= 10:
+        tiles.append((fmt(a["stars"]), "Stars on GitHub"))
+    if a["changes"] and len(tiles) < 4:
+        tiles.append((fmt(a["changes"]), "Changes in the Last 30 Days"))
+    cells = "".join(f'<div class="number"><b>{b}</b><span>{t}</span></div>' for b, t in tiles[:4])
+    return (f'<section class="section wrap" aria-labelledby="so-far"><h2 id="so-far">{html.escape(a["name"])} so far</h2>'
             f'<div class="numbers">{cells}</div>'
             f'<a class="more-link" href="/stats/">More numbers: systems, versions and fun facts ›</a></section>')
 
 
+ITEM = re.compile(r"(\s*)<!--app:(\w+)-->(.*?)<!--/app:\2-->", re.S)
+
+
+def in_order(text, order):
+    """Sorts each marked list of apps into `order` (app keys, most downloaded first), then drops the markers."""
+    rank = {k: i for i, k in enumerate(order)}
+
+    def sort_block(m):
+        items = ITEM.findall(m.group(1))
+        tail = ITEM.sub("", m.group(1))  # whatever follows the last item (indentation)
+        items.sort(key=lambda it: rank.get(it[1], len(rank)))
+        return "".join(f"{ws}{body}" for ws, _, body in items) + tail
+
+    text = re.sub(r"<!--apps-->(.*?)<!--/apps-->", sort_block, text, flags=re.S)
+
+    # The home page's list of apps for search engines, in the same order.
+    def sort_ld(m):
+        try:
+            data = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        changed = False
+        for node in data.get("@graph", []) if isinstance(data, dict) else []:
+            if node.get("@type") == "ItemList":
+                node["itemListElement"].sort(key=lambda li: rank.get(li["url"].rstrip("/").rsplit("/", 1)[-1], len(rank)))
+                for i, li in enumerate(node["itemListElement"], 1):
+                    li["position"] = i
+                changed = True
+        return m.group(1) + json.dumps(data, indent=1, ensure_ascii=False) + m.group(3) if changed else m.group(0)
+
+    return re.sub(r'(<script type="application/ld\+json">\s*)(.*?)(\s*</script>)', sort_ld, text, flags=re.S)
+
+
 def main(site):
-    path = os.path.join(site, "stats", "index.html")
-    text = open(path).read()
-    if "<!--funstats-->" not in text:
-        return
-    zpath = os.path.join(site, "zomello", "index.html")
+    strips, order = {}, [key(a) for a in map(lambda x: {"page": x[2]}, APPS)]
     try:
         data = collect()
-        block, strip = render(*data), zomello_strip(*data)
-    except Exception as e:
+        by_system, files, apps, releases_all, zomello_servers = data
+        apps.sort(key=lambda a: -a["downloads"])  # most downloaded first, everywhere
+        order = [key(a) for a in apps]
+        block = render(*data)
+        strips = {key(a): app_strip(a, zomello_servers) for a in apps}
+    except Exception as e:  # keep the order the pages were written in, and publish anyway
         print(f"Couldn't get the numbers from GitHub: {e}", file=sys.stderr)
         block = '<p class="notice">The numbers are taking a break. See them on <a href="https://github.com/ZomBeatz">GitHub</a>.</p>'
-        strip = ""
-    open(path, "w").write(text.replace("<!--funstats-->", block))
-    if os.path.exists(zpath):
-        z = open(zpath).read()
-        open(zpath, "w").write(z.replace("<!--zomello-numbers-->", strip))
+    print("Apps in order:", ", ".join(order))
+    for root, _, names in os.walk(site):
+        for n in names:
+            if not n.endswith(".html"):
+                continue
+            path = os.path.join(root, n)
+            text = original = open(path).read()
+            text = text.replace("<!--funstats-->", block)
+            text = re.sub(r"<!--app-numbers:(\w+)-->", lambda m: strips.get(m.group(1), ""), text)
+            text = in_order(text, order)
+            if text != original:
+                open(path, "w").write(text)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles, conflict fixes and game tools in Zom&#x27;s Modzilla | ZomBeatz Media</title>
+<meta name="description" content="Zom&#x27;s Modzilla goes deep when you want it to: Nexus Mods collections, load order and LOOT, mod settings and saves per profile, a conflict check with fixes, and modding tools under Proton.">
+<link rel="canonical" href="https://zombeatzmedia.com/modzilla/profiles-and-tools/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZomBeatz Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Profiles, conflict fixes and game tools in Zom&#x27;s Modzilla | ZomBeatz Media">
+<meta property="og:description" content="Zom&#x27;s Modzilla goes deep when you want it to: Nexus Mods collections, load order and LOOT, mod settings and saves per profile, a conflict check with fixes, and modding tools under Proton.">
+<meta property="og:url" content="https://zombeatzmedia.com/modzilla/profiles-and-tools/">
+<meta property="og:image" content="https://zombeatzmedia.com/img/modzilla/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Big mod lists, without breaking your game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profiles, conflict fixes and game tools in Zom&#x27;s Modzilla | ZomBeatz Media">
+<meta name="twitter:description" content="Zom&#x27;s Modzilla goes deep when you want it to: Nexus Mods collections, load order and LOOT, mod settings and saves per profile, a conflict check with fixes, and modding tools under Proton.">
+<meta name="twitter:image" content="https://zombeatzmedia.com/img/modzilla/social-card.png">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try { const t = localStorage.getItem("zb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://zombeatzmedia.com/modzilla/profiles-and-tools/#article",
+   "headline": "Big mod lists, without breaking your game",
+   "description": "Zom's Modzilla goes deep when you want it to: Nexus Mods collections, load order and LOOT, mod settings and saves per profile, a conflict check with fixes, and modding tools under Proton.",
+   "url": "https://zombeatzmedia.com/modzilla/profiles-and-tools/",
+   "image": "https://zombeatzmedia.com/img/modzilla/social-card.png",
+   "author": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "about": {
+    "@id": "https://zombeatzmedia.com/modzilla/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://zombeatzmedia.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zom's Modzilla",
+     "item": "https://zombeatzmedia.com/modzilla/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Profiles, fixes, game tools",
+     "item": "https://zombeatzmedia.com/modzilla/profiles-and-tools/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will a big mod list break my game files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Mods go in as links, and any game file a mod replaces is kept and put back when you take the mods out. It never deletes a game file it didn't put there."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I go back to a setup that worked?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Each time a profile goes in, a restore point is kept, and History puts an older one back as a new profile."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do collections work with a free Nexus Mods account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Free accounts click Slow download for each file, as Nexus Mods asks, and Zom's Modzilla opens the pages one after another. Premium accounts download without clicks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it all free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every feature is free, with no ads and no account of its own. It's open source under the MIT license."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" title="ZomBeatz Media home">
+      <img src="/img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
+    </a>
+    <nav aria-label="Main">
+      <details class="menu">
+        <summary>Apps</summary>
+        <div class="menu-panel"><!--apps-->
+          <!--app:zomello--><a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a><!--/app:zomello-->
+          <!--app:modzilla--><a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a><!--/app:modzilla-->
+          <!--app:harm--><a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a><!--/app:harm-->
+        <!--/apps--></div>
+      </details>
+      <a href="https://docs.zombeatzmedia.com/">Guides</a>
+      <a href="https://github.com/ZomBeatz">GitHub</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span>›</span><a href="/modzilla/">Zom&#x27;s Modzilla</a><span>›</span><b>Profiles, fixes, game tools</b></nav>
+      <div class="app-name"><img src="/img/modzilla-icon.svg" alt="" width="56" height="56"><b>Zom&#x27;s Modzilla</b></div>
+      <h1>Big mod lists, without breaking your game</h1>
+      <p class="lede">Zom's Modzilla is simple with a few mods. When your list grows, it keeps each setup in its own profile, checks it before you play, tells you what's wrong and how to fix it, and runs the Windows modding tools your game needs under Proton.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://github.com/ZomBeatz/zoms-modzilla/releases/latest">Download Zom&#x27;s Modzilla</a>
+        <a class="btn on-dark" href="https://zombeatz.github.io/zoms-modzilla/">Try it in your browser</a>
+      </div>
+      <nav class="jump" aria-label="On this page"><a href="#profiles">Profiles</a><a href="#fixes">Fixes</a><a href="#tools">Game tools</a></nav>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="profiles">
+    <h2 id="profiles">A profile for every way you play</h2>
+    <p class="section-lede">Keep a light setup and a huge one for the same game, and switch between them with Play.</p>
+    <div class="custom-row">
+      <figure><img src="/img/modzilla/profiles.webp" alt="A profile in Zom&#x27;s Modzilla with Play, load order, saves and sharing" width="1280" height="800" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3>Profiles and Play</h3>
+        <ul>
+          <li>A profile is a set of mods for one game, in order. Play puts them in and starts the game; your game's own files are kept aside and put back.</li>
+          <li>Nexus Mods collections become profiles, in the curator's order with the curator's installer choices, and your own changes are kept apart.</li>
+          <li>Load order rules keep a patch after what it patches, and Bethesda plugins can be sorted with LOOT.</li>
+          <li>Each time a profile goes in, a restore point is kept. History puts an older one back as a new profile.</li>
+          <li>Share a profile as a mod pack or a share code you can paste in a chat. Your friend downloads the mods themselves.</li>
+        </ul>
+        <a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/profiles-and-play">How it works ›</a>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="tile"><h3>Mod settings per profile</h3><p>Settings files kept per profile, so a performance profile and a pretty one can set the same mod differently, with an editor of switches and boxes.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/mod-settings">How it works ›</a></div>
+      <div class="tile"><h3>Saves per profile</h3><p>A profile can keep its own saves, and snapshots keep a copy before you try something risky.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/saves">How it works ›</a></div>
+      <div class="tile"><h3>From MO2 and r2modman</h3><p>Mod Organizer 2 and r2modman profiles come across as profiles.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/mod-organizer-2">How it works ›</a></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="fixes">
+    <div class="wrap">
+      <h2 id="fixes">Know what's wrong before you play</h2>
+    <p class="section-lede">Every profile is checked whenever it changes, and most problems come with a button that fixes them.</p>
+    <div class="custom-row">
+      <figure><img src="/img/modzilla/conflict-check.webp" alt="The conflict check in Zom&#x27;s Modzilla, listing problems with a button to fix each one" width="1280" height="800" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3>The conflict check</h3>
+        <ul>
+          <li>Missing requirements and masters, plugins in the wrong order, and mods packed a folder too deep.</li>
+          <li>Files more than one mod has, and which one wins.</li>
+          <li>Mods that need a loader like SKSE or BepInEx, and loaders that need a launch option under Proton, with the text to paste.</li>
+          <li>After a game starts, what the mod loaders logged, and which mods their errors point to.</li>
+        </ul>
+        <a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/conflict-check">How it works ›</a>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="tile"><h3>Installers</h3><p>Mod installers (FOMOD) ask their questions once, and your choices are kept.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/installers">How it works ›</a></div>
+      <div class="tile"><h3>Updates</h3><p>Check for newer versions of your mods, get one or all of them, and read what changed.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/library#updates">How it works ›</a></div>
+      <div class="tile"><h3>Optional AI help</h3><p>Ask an AI service you choose why a game won't start or what a crash log means. Off until you set it up, and nothing is sent until you press Send.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/ai-help">How it works ›</a></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="tools">
+    <h2 id="tools">Windows modding tools, under Proton</h2>
+    <p class="section-lede">Most games on Linux run through Proton. Zom's Modzilla knows where their tools go and how to start them.</p>
+
+    <div class="grid three">
+      <div class="tile"><h3>Script extenders from Steam</h3><p>Switch on <strong>Steam's Play starts SKSE</strong> (or F4SE and others), and Steam's Play button starts the game with its extender.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/game-tools">How it works ›</a></div>
+      <div class="tile"><h3>Windows parts in the prefix</h3><p>Visual C++ and .NET put into the game's Proton prefix, for the tools and mods that need them.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/game-tools#windows-parts-in-the-prefix">How it works ›</a></div>
+      <div class="tile"><h3>Modding tools</h3><p>xEdit, Nemesis and other Windows modding tools run in the game's prefix.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/game-tools#modding-tools">How it works ›</a></div>
+      <div class="tile"><h3>Loaders</h3><p>Cyber Engine Tweaks, RED4ext, SKSE, F4SE, UE4SS and ReShade, each added to your library like a mod.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/game-tools#loaders">How it works ›</a></div>
+      <div class="tile"><h3>Bethesda games</h3><p>Skyrim, Fallout, Oblivion and Starfield: the Data folder, plugins, LOOT and launch options.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/bethesda">How it works ›</a></div>
+      <div class="tile"><h3>Baldur's Gate 3</h3><p>.pak mods, the mod list and Script Extender.</p><a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/baldurs-gate-3">How it works ›</a></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="custom-foot"><strong>Simple when you want it.</strong> Download a mod, add it to a profile and press Play. Everything else on this page is there when your mod list grows, and works in Deck mode with the controller too.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Will a big mod list break my game files?</summary><p>No. Mods go in as links, and any game file a mod replaces is kept and put back when you take the mods out. It never deletes a game file it didn't put there.</p></details>
+      <details><summary>Can I go back to a setup that worked?</summary><p>Yes. Each time a profile goes in, a restore point is kept, and History puts an older one back as a new profile.</p></details>
+      <details><summary>Do collections work with a free Nexus Mods account?</summary><p>Yes. Free accounts click Slow download for each file, as Nexus Mods asks, and Zom's Modzilla opens the pages one after another. Premium accounts download without clicks.</p></details>
+      <details><summary>Is it all free?</summary><p>Yes. Every feature is free, with no ads and no account of its own. It's open source under the MIT license.</p></details>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more">
+    <h2 id="more">Keep reading</h2>
+    <div class="next">
+      <a class="card-link" href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="44" height="44"><span><b>Zom&#x27;s Modzilla</b><small>The basics, with pictures</small></span></a>
+      <a class="card-link" href="https://docs.zombeatzmedia.com/modzilla/"><img src="/img/zombeatz-icon.svg" alt="" width="44" height="44"><span><b>The Zom&#x27;s Modzilla guide</b><small>Step by step, with pictures</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="All pages">
+      <div><h2>Apps</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/">Zomello</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/">Zom's Modzilla</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/">Zom's HaRM</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
+      <div><h2>Help with</h2><ul><!--apps-->
+        <!--app:zomello--><li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/zomello/microsoft-planner-alternative/">A Microsoft Planner alternative</a></li><!--/app:zomello-->
+        <!--app:modzilla--><li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li><!--/app:modzilla-->
+        <!--app:harm--><li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li><!--/app:harm-->
+      <!--/apps--></ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
+        <li><a href="/stats/">Stats</a></li>
+        <li><a href="https://github.com/ZomBeatz">GitHub</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></div>
+    </nav>
+    <div class="foot-row">
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a><br><span class="dev-line">Our apps are in active development, so some features may still be unfinished.</span></p>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set="system">Match my computer</button>
+        <button type="button" data-set="light">Light</button>
+        <button type="button" data-set="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
