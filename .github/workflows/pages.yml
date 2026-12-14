@@ -27,7 +27,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r index.html 404.html site.css tokens.css img robots.txt sitemap.xml _site/
+          cp -r index.html 404.html favicon.ico site.webmanifest site.css tokens.css img robots.txt sitemap.xml _site/
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
