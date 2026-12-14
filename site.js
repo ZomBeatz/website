@@ -83,3 +83,49 @@
   document.addEventListener("click", (e) => menus.forEach((m) => { if (m.open && !m.contains(e.target)) m.open = false; }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } }); });
 })();
+
+// Picture wheels: swipe, arrows or dots. Turns by itself every 5 seconds while on screen,
+// pauses while you point at or touch it, and stops for good once you take over.
+// Stays still if the device asks for less motion.
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".wheel").forEach((wheel) => {
+    const track = wheel.querySelector(".wheel-track");
+    const slides = [...track.children];
+    const dots = wheel.querySelector(".wheel-dots");
+    let index = 0, timer = null, held = false, visible = false, takenOver = still;
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Picture ${i + 1} of ${slides.length}`);
+      b.addEventListener("click", () => { takeOver(); go(i); });
+      dots.append(b);
+    });
+    const mark = () => [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+    const go = (i) => {
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" });
+      mark();
+    };
+    const tick = () => { if (!held && visible && !takenOver && !document.hidden) go(index + 1); };
+    const takeOver = () => { takenOver = true; clearInterval(timer); };
+    wheel.querySelectorAll(".wheel-btn").forEach((b) => b.addEventListener("click", () => { takeOver(); go(index + Number(b.dataset.dir)); }));
+    // Keep the dots right when someone swipes.
+    let t;
+    track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== index) { index = i; mark(); }
+    }, 80); }, { passive: true });
+    track.addEventListener("pointerdown", takeOver, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); takeOver(); go(index + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+    wheel.addEventListener("mouseenter", () => (held = true));
+    wheel.addEventListener("mouseleave", () => (held = false));
+    wheel.addEventListener("focusin", () => (held = true));
+    wheel.addEventListener("focusout", () => (held = false));
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.5 }).observe(wheel);
+    mark();
+    if (!takenOver) timer = setInterval(tick, 5000);
+  });
+})();

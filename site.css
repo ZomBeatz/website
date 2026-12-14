@@ -366,3 +366,20 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .fun-facts li { background: var(--zb-surface); border: 1px solid var(--zb-border); border-radius: var(--zb-radius); padding: 14px 18px; color: var(--zb-text-2); }
 .fun-facts li b { color: var(--zb-text); }
 .updated { margin-top: var(--zb-space-6); color: var(--zb-text-2); font-size: 14px; }
+
+/* ---------- Picture wheels on the home page ---------- */
+.wheel { min-width: 0; }
+.wheel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: var(--zb-space-3); border-radius: var(--zb-radius); scrollbar-width: none; outline: none; }
+.wheel-track::-webkit-scrollbar { display: none; }
+.wheel-track:focus-visible { box-shadow: 0 0 0 2px var(--zb-accent); }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.slide img { display: block; width: 100%; height: auto; border-radius: var(--zb-radius); border: 1px solid var(--zb-border); box-shadow: var(--zb-shadow-lg); }
+.slide figcaption { margin-top: 10px; color: var(--zb-text-2); font-size: 14px; }
+.wheel-controls { display: flex; align-items: center; justify-content: center; gap: var(--zb-space-3); margin-top: 6px; }
+.wheel-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--zb-border); background: var(--zb-surface); color: var(--zb-text); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.wheel-btn:hover { border-color: var(--zb-accent); color: var(--zb-accent); }
+.wheel-dots { display: flex; gap: 2px; }
+.wheel-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.wheel-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--zb-text-3, #8a90a0); opacity: .5; transition: width .2s, opacity .2s; }
+.wheel-dots button[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--zb-accent); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wheel-track { scroll-behavior: auto; } .wheel-dots button::before { transition: none; } }
