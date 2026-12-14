@@ -39,9 +39,9 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 /* Top bar: always dark, sitting on the hero */
 .top { background: #0b1020; color: #fff; }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: var(--zb-space-4); min-height: 64px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; padding: 8px 0; }
-.brand img { height: 51px; width: auto; display: block; }
-@media (max-width: 520px) { .brand img { height: 42px; } }
+.brand { display: flex; align-items: center; padding: 10px 0; }
+.brand img { height: 48px; width: auto; display: block; }
+@media (max-width: 520px) { .brand img { height: 40px; } }
 .top nav { display: flex; gap: var(--zb-space-1); flex-wrap: wrap; }
 .top nav a { color: #d6dbe8; text-decoration: none; padding: 8px 12px; border-radius: var(--zb-radius-sm); font-weight: 500; }
 .top nav a:hover { color: #fff; background: #ffffff14; }
