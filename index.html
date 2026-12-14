@@ -58,83 +58,35 @@
    }
   },
   {
-   "@type": "SoftwareApplication",
-   "@id": "https://zombeatzmedia.com/#zomello",
-   "name": "Zomello",
-   "applicationCategory": "BusinessApplication",
-   "operatingSystem": "Windows, Linux, Android, iOS, iPadOS",
-   "description": "A free, open source kanban planner that works offline, with a calendar, timeline, charts, checklists and reminders.",
-   "url": "https://zombeatz.github.io/Zomello/",
-   "downloadUrl": "https://docs.zombeatzmedia.com/zomello/installing",
-   "softwareHelp": {
-    "@type": "CreativeWork",
-    "url": "https://docs.zombeatzmedia.com/zomello/"
-   },
-   "screenshot": "https://zombeatzmedia.com/img/zomello.webp",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "publisher": {
-    "@id": "https://zombeatzmedia.com/#org"
-   }
-  },
-  {
-   "@type": "SoftwareApplication",
-   "@id": "https://zombeatzmedia.com/#harm",
-   "name": "Zom's HaRM",
-   "applicationCategory": "UtilitiesApplication",
-   "operatingSystem": "Windows, Linux, Docker",
-   "description": "A free hardware and rack manager for home labs: devices, parts, cabling, networks, VMs and encrypted logins, with SSH, RDP and VNC built in.",
-   "url": "https://zombeatz.github.io/Zoms-HaRM/",
-   "downloadUrl": "https://github.com/ZomBeatz/Zoms-HaRM/releases/latest",
-   "softwareHelp": {
-    "@type": "CreativeWork",
-    "url": "https://docs.zombeatzmedia.com/harm/"
-   },
-   "screenshot": "https://zombeatzmedia.com/img/harm.webp",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "publisher": {
-    "@id": "https://zombeatzmedia.com/#org"
-   }
-  },
-  {
-   "@type": "SoftwareApplication",
-   "@id": "https://zombeatzmedia.com/#modzilla",
-   "name": "Zom's Modzilla",
-   "applicationCategory": "GameApplication",
-   "operatingSystem": "Linux, SteamOS",
-   "description": "A free mod manager for Linux and the Steam Deck that downloads from Nexus Mods and Thunderstore and checks for conflicts.",
-   "url": "https://zombeatz.github.io/zoms-modzilla/",
-   "downloadUrl": "https://github.com/ZomBeatz/zoms-modzilla/releases/latest",
-   "softwareHelp": {
-    "@type": "CreativeWork",
-    "url": "https://docs.zombeatzmedia.com/modzilla/"
-   },
-   "screenshot": "https://zombeatzmedia.com/img/modzilla.webp",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "publisher": {
-    "@id": "https://zombeatzmedia.com/#org"
-   }
+   "@type": "ItemList",
+   "name": "Apps by ZomBeatz Media",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://zombeatzmedia.com/zomello/",
+     "name": "Zomello"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://zombeatzmedia.com/harm/",
+     "name": "Zom's HaRM"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://zombeatzmedia.com/modzilla/",
+     "name": "Zom's Modzilla"
+    }
+   ]
   }
  ]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#apps">Skip to the apps</a>
+<a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
   <div class="wrap top-row">
@@ -150,7 +102,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <h1>Free tools that keep your data with you</h1>
@@ -173,45 +125,51 @@
 
     <article class="app" id="zomello">
       <div class="app-text">
-        <div class="app-name"><img src="img/zomello-icon.svg" alt="" width="48" height="48"><h3>Zomello</h3></div>
+        <div class="app-name"><img src="img/zomello-icon.svg" alt="" width="48" height="48"><h3><a href="/zomello/">Zomello</a></h3></div>
         <p class="app-what">Offline kanban planner</p>
         <p>Your planner, on your own computer. Boards of cards you drag along as work moves, with a calendar, timeline, charts, checklists and reminders. Share boards with the people at home, or run your own Zomello Server.</p>
-        <p class="platforms">Windows · Linux · Android · iPhone and iPad</p>
+        <p class="platforms">Windows · Mac · Linux · Android · iPhone and iPad</p>
+        <!--stats-compact:ZomBeatz/Zomello-->
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/Zomello/">Try the demo</a>
           <a class="btn" href="https://docs.zombeatzmedia.com/zomello/installing">Download</a>
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/zomello/">Guide</a>
         </div>
+        <a class="more-link" href="/zomello/">More about Zomello ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/Zomello/"><img src="img/zomello.webp" alt="A Zomello board with buckets of cards" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
 
     <article class="app" id="harm">
       <div class="app-text">
-        <div class="app-name"><img src="img/harm-icon.svg" alt="" width="48" height="48"><h3>Zom's HaRM</h3></div>
+        <div class="app-name"><img src="img/harm-icon.svg" alt="" width="48" height="48"><h3><a href="/harm/">Zom's HaRM</a></h3></div>
         <p class="app-what">Home lab hardware and rack manager</p>
         <p>Everything in your home lab in one place: where each device lives, what's inside it, how it's cabled and networked, and how to log in. Spare parts, VMs, encrypted logins, and SSH, RDP and VNC built in.</p>
         <p class="platforms">Windows · Linux · Docker · phone over your Wi‑Fi</p>
+        <!--stats-compact:ZomBeatz/Zoms-HaRM-->
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try the demo</a>
           <a class="btn" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download</a>
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/harm/">Guide</a>
         </div>
+        <a class="more-link" href="/harm/">More about Zom's HaRM ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/Zoms-HaRM/"><img src="img/harm.webp" alt="A rack drawn in Zom's HaRM, with servers and their drive bays" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
 
     <article class="app" id="modzilla">
       <div class="app-text">
-        <div class="app-name"><img src="img/modzilla-icon.svg" alt="" width="48" height="48"><h3>Zom's Modzilla</h3></div>
+        <div class="app-name"><img src="img/modzilla-icon.svg" alt="" width="48" height="48"><h3><a href="/modzilla/">Zom's Modzilla</a></h3></div>
         <p class="app-what">Mod manager for Linux and the Steam Deck</p>
         <p>Downloads mods from Nexus Mods and Thunderstore, keeps them in a tidy library, and puts a profile's mods into the game when you press Play. It checks for conflicts and helps when a game won't start.</p>
         <p class="platforms">Linux · Steam Deck</p>
+        <!--stats-compact:ZomBeatz/zoms-modzilla-->
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/zoms-modzilla/">Try the demo</a>
           <a class="btn" href="https://github.com/ZomBeatz/zoms-modzilla/releases/latest">Download</a>
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/modzilla/">Guide</a>
         </div>
+        <a class="more-link" href="/modzilla/">More about Zom's Modzilla ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/zoms-modzilla/"><img src="img/modzilla.webp" alt="The Zom's Modzilla mod library" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
@@ -237,30 +195,34 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <p>© ZomBeatz Media · <a href="https://docs.zombeatzmedia.com/">Guides</a> · <a href="https://github.com/ZomBeatz">GitHub</a> · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
-    <div class="theme" role="group" aria-label="Theme">
-      <button type="button" data-set="system">Match my computer</button>
-      <button type="button" data-set="light">Light</button>
-      <button type="button" data-set="dark">Dark</button>
+  <div class="wrap">
+    <nav class="foot-links" aria-label="All pages">
+      <div><h2>Apps</h2><ul>
+        <li><a href="/zomello/">Zomello</a></li>
+        <li><a href="/harm/">Zom's HaRM</a></li>
+        <li><a href="/modzilla/">Zom's Modzilla</a></li>
+      </ul></div>
+      <div><h2>Help with</h2><ul>
+        <li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li>
+        <li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li>
+      </ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
+        <li><a href="https://github.com/ZomBeatz">GitHub</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></div>
+    </nav>
+    <div class="foot-row">
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set="system">Match my computer</button>
+        <button type="button" data-set="light">Light</button>
+        <button type="button" data-set="dark">Dark</button>
+      </div>
     </div>
   </div>
 </footer>
-
-<script>
-  // Theme buttons: Match my computer, Light, Dark. Kept on this device.
-  const root = document.documentElement;
-  const buttons = document.querySelectorAll(".theme button");
-  function show(choice) { buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === choice))); }
-  show(root.dataset.theme || "system");
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    const choice = b.dataset.set;
-    if (choice === "system") delete root.dataset.theme; else root.dataset.theme = choice;
-    try { choice === "system" ? localStorage.removeItem("zb-theme") : localStorage.setItem("zb-theme", choice); } catch {}
-    show(choice);
-  }));
-  // Phones say "Match my phone".
-  if (matchMedia("(pointer: coarse) and (max-width: 700px)").matches) buttons[0].textContent = "Match my phone";
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

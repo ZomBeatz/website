@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zom&#x27;s HaRM: free home lab and rack manager | ZomBeatz Media</title>
+<meta name="description" content="Zom&#x27;s HaRM keeps track of your home lab: racks, devices, spare parts, networks, VMs, cables and encrypted logins, with SSH, RDP and VNC built in. Free and open source.">
+<link rel="canonical" href="https://zombeatzmedia.com/harm/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZomBeatz Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Zom&#x27;s HaRM: free home lab and rack manager | ZomBeatz Media">
+<meta property="og:description" content="Zom&#x27;s HaRM keeps track of your home lab: racks, devices, spare parts, networks, VMs, cables and encrypted logins, with SSH, RDP and VNC built in. Free and open source.">
+<meta property="og:url" content="https://zombeatzmedia.com/harm/">
+<meta property="og:image" content="https://zombeatzmedia.com/img/harm/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zom&#x27;s HaRM: Home lab hardware and rack manager">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zom&#x27;s HaRM: free home lab and rack manager | ZomBeatz Media">
+<meta name="twitter:description" content="Zom&#x27;s HaRM keeps track of your home lab: racks, devices, spare parts, networks, VMs, cables and encrypted logins, with SSH, RDP and VNC built in. Free and open source.">
+<meta name="twitter:image" content="https://zombeatzmedia.com/img/harm/social-card.png">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try { const t = localStorage.getItem("zb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/harm/#app",
+   "name": "Zom's HaRM",
+   "url": "https://zombeatzmedia.com/harm/",
+   "description": "A free, open source hardware and rack manager for home labs: locations and racks, devices and specs, spare parts, networks and IP maps, VMs and clusters, encrypted logins, status checks and SSH, RDP and VNC.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows, Linux, Docker",
+   "downloadUrl": "https://github.com/ZomBeatz/Zoms-HaRM/releases/latest",
+   "installUrl": "https://github.com/ZomBeatz/Zoms-HaRM/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/harm/"
+   },
+   "screenshot": [
+    "https://zombeatzmedia.com/img/harm.webp",
+    "https://zombeatzmedia.com/img/harm/devices.webp",
+    "https://zombeatzmedia.com/img/harm/network-ip-map.webp",
+    "https://zombeatzmedia.com/img/harm/parts.webp"
+   ],
+   "image": "https://zombeatzmedia.com/img/harm/social-card.png",
+   "isAccessibleForFree": true,
+   "license": "https://github.com/ZomBeatz/Zoms-HaRM/blob/main/LICENSE",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "author": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "sameAs": [
+    "https://github.com/ZomBeatz/Zoms-HaRM",
+    "https://zombeatz.github.io/Zoms-HaRM/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Zom's HaRM free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, free and open source under the MIT license. There's no paid version and no account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an account or the internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No account. You need the internet only to download HaRM and, if you want them, the parts library, an online AI service and the new-version check. Everything else works on your home network."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is my data stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your own computer or server, in HaRM's data folder. Nothing is sent to ZomBeatz Media or anyone else."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on my phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as a home-screen app over your Wi-Fi on Android, iPhone and iPad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can HaRM tell me when something goes down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Status page shows which devices and services answer, by room, and alerts send a message by ntfy, email or a webhook when one stops answering and when it's back."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my saved passwords safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Logins are encrypted with your master password and are never sent to an AI service. A recovery code gets you back in if you forget the password."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I try it without entering my own gear?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The live demo runs HaRM in your browser with a made-up home lab: two Proxmox hosts, a NAS, VMs, spare parts and tasks."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://zombeatzmedia.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zom's HaRM",
+     "item": "https://zombeatzmedia.com/harm/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" title="ZomBeatz Media home">
+      <img src="/img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
+    </a>
+    <nav aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="https://docs.zombeatzmedia.com/">Guides</a>
+      <a href="https://github.com/ZomBeatz">GitHub</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span>›</span><b>Zom&#x27;s HaRM</b></nav>
+      <div class="app-name"><img src="/img/harm-icon.svg" alt="" width="56" height="56"><b>Zom&#x27;s HaRM</b></div>
+      <h1>Everything in your home lab, in one place</h1>
+      <p class="lede">Zom's HaRM (Hardware and Rack Manager) keeps track of your computers and network gear: where each one lives, what's inside it, how it's cabled and networked, how to log into it, and what still needs doing. It runs on your own computer or server, and your phone uses it over your Wi-Fi.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try the demo</a>
+        <a class="btn on-dark" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download</a>
+        <a class="btn on-dark" href="https://docs.zombeatzmedia.com/harm/">Guide</a>
+      </div>
+      <p class="platforms">Windows · Linux · Docker or a home server · phones and tablets over your Wi-Fi</p>
+      <!--stats:ZomBeatz/Zoms-HaRM-->
+      <div class="hero-shot"><img src="/img/harm.webp" alt="A rack drawn in Zom&#x27;s HaRM, with servers and their drive bays" width="1280" height="800" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="what">
+    <h2 id="what">What you can do with Zom&#x27;s HaRM</h2>
+    <div class="grid three">
+        <div class="tile"><h3>Know where everything is</h3><p>Locations, racks with front and rear views, shelves, bins and piles.</p></div>
+        <div class="tile"><h3>Keep every detail</h3><p>Serials, status, specs, purchase, warranty and value for each device.</p></div>
+        <div class="tile"><h3>Track spare parts</h3><p>Drives, memory, cards and cables, drive bays and what fits where.</p></div>
+        <div class="tile"><h3>Map the network</h3><p>Subnets and VLANs, an IP map, ports, services and cables.</p></div>
+        <div class="tile"><h3>Log in faster</h3><p>Encrypted passwords and 2FA codes, and SSH, file transfer, RDP and VNC from inside HaRM.</p></div>
+        <div class="tile"><h3>See what&#x27;s online</h3><p>Which devices and services answer, by room, with alerts by ntfy, email or a webhook.</p></div>
+        <div class="tile"><h3>Virtual machines</h3><p>VMs and containers on their hosts, clusters, and how full each host is.</p></div>
+        <div class="tile"><h3>Fill it in without typing</h3><p>Specs over SSH, your router's device list, Proxmox discovery, label scanning and photos.</p></div>
+        <div class="tile"><h3>Plan a build</h3><p>PC parts lists with compatibility checks, and sell sheets when it's time to move gear on.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="look">
+    <h2 id="look">A closer look</h2>
+    <div class="gallery">
+      <figure><img src="/img/harm/devices.webp" alt="The device list in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Devices: every machine with its status and specs.</figcaption></figure>
+      <figure><img src="/img/harm/network-ip-map.webp" alt="A network&#x27;s IP map in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>A network&#x27;s IP map: what&#x27;s used and what&#x27;s free.</figcaption></figure>
+      <figure><img src="/img/harm/parts.webp" alt="Spare parts in Zom&#x27;s HaRM" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Spare parts: drives, memory and cards, and where they are.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="runs">
+    <div class="wrap">
+      <h2 id="runs">Where it runs</h2>
+      <ul class="runs">
+        <li><b>Windows 10 and 11</b>A normal installer from the latest release.</li>
+        <li><b>Linux</b>.deb, .rpm or AppImage from the same page.</li>
+        <li><b>Home server or NAS</b>Docker or a Linux service, for the whole house: <a href="https://docs.zombeatzmedia.com/harm/server">setting up a server</a>.</li>
+        <li><b>Phones and tablets</b>Android, iPhone and iPad, as a home-screen app over your Wi-Fi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap prose" aria-labelledby="switch">
+    <h2 id="switch">Coming from a spreadsheet or NetBox</h2>
+    <p>Many home labs start as a spreadsheet, and some try NetBox, which is made for data centers and network teams. HaRM sits in between: it knows what a rack, a drive bay, a VLAN and a Proxmox host are, without needing a team to run it.</p>
+    <p><a href="/harm/home-lab-inventory/">Home lab inventory without a spreadsheet</a> shows what to track and how to fill it in quickly.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Is Zom&#x27;s HaRM free?</summary><p>Yes, free and open source under the MIT license. There's no paid version and no account.</p></details>
+      <details><summary>Do I need an account or the internet?</summary><p>No account. You need the internet only to download HaRM and, if you want them, the parts library, an online AI service and the new-version check. Everything else works on your home network.</p></details>
+      <details><summary>Where is my data stored?</summary><p>On your own computer or server, in HaRM's data folder. Nothing is sent to ZomBeatz Media or anyone else.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes, as a home-screen app over your Wi-Fi on Android, iPhone and iPad.</p></details>
+      <details><summary>Can HaRM tell me when something goes down?</summary><p>Yes. The Status page shows which devices and services answer, by room, and alerts send a message by ntfy, email or a webhook when one stops answering and when it's back.</p></details>
+      <details><summary>Are my saved passwords safe?</summary><p>Logins are encrypted with your master password and are never sent to an AI service. A recovery code gets you back in if you forget the password.</p></details>
+      <details><summary>Can I try it without entering my own gear?</summary><p>Yes. The live demo runs HaRM in your browser with a made-up home lab: two Proxmox hosts, a NAS, VMs, spare parts and tasks.</p></details>
+    </div>
+    <a class="more-link" href="https://docs.zombeatzmedia.com/harm/">Read the full Zom&#x27;s HaRM guide</a>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more">
+    <h2 id="more">More free tools from ZomBeatz Media</h2>
+    <div class="next">
+      <a class="card-link" href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="44" height="44"><span><b>Zomello</b><small>Offline kanban planner</small></span></a>
+      <a class="card-link" href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="44" height="44"><span><b>Zom&#x27;s Modzilla</b><small>Mod manager for Linux and the Steam Deck</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="All pages">
+      <div><h2>Apps</h2><ul>
+        <li><a href="/zomello/">Zomello</a></li>
+        <li><a href="/harm/">Zom's HaRM</a></li>
+        <li><a href="/modzilla/">Zom's Modzilla</a></li>
+      </ul></div>
+      <div><h2>Help with</h2><ul>
+        <li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li>
+        <li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li>
+      </ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
+        <li><a href="https://github.com/ZomBeatz">GitHub</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></div>
+    </nav>
+    <div class="foot-row">
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set="system">Match my computer</button>
+        <button type="button" data-set="light">Light</button>
+        <button type="button" data-set="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

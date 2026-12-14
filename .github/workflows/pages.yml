@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  # Once a day, so the GitHub numbers on the app pages stay current.
+  schedule:
+    - cron: "23 7 * * *"
 
 permissions:
   contents: read
@@ -27,8 +30,11 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir _site
-          cp -r index.html 404.html favicon.ico site.webmanifest site.css tokens.css img robots.txt sitemap.xml _site/
-          [ -f CNAME ] && cp CNAME _site/ || true
+          rsync -a --exclude='.*' --exclude='_site' --exclude='scripts' --exclude='*.md' ./ _site/
+      - name: Fill in the GitHub numbers
+        run: python3 scripts/github-stats.py _site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
         uses: actions/deploy-pages@v4

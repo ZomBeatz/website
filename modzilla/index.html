@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zom&#x27;s Modzilla: free mod manager for Linux and Steam Deck</title>
+<meta name="description" content="Zom&#x27;s Modzilla is a free mod manager for Linux and the Steam Deck: Nexus Mods and Thunderstore, collections, profiles, a conflict check and Play. Open source.">
+<link rel="canonical" href="https://zombeatzmedia.com/modzilla/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZomBeatz Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Zom&#x27;s Modzilla: free mod manager for Linux and Steam Deck">
+<meta property="og:description" content="Zom&#x27;s Modzilla is a free mod manager for Linux and the Steam Deck: Nexus Mods and Thunderstore, collections, profiles, a conflict check and Play. Open source.">
+<meta property="og:url" content="https://zombeatzmedia.com/modzilla/">
+<meta property="og:image" content="https://zombeatzmedia.com/img/modzilla/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zom&#x27;s Modzilla: Mod manager for Linux and the Steam Deck">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zom&#x27;s Modzilla: free mod manager for Linux and Steam Deck">
+<meta name="twitter:description" content="Zom&#x27;s Modzilla is a free mod manager for Linux and the Steam Deck: Nexus Mods and Thunderstore, collections, profiles, a conflict check and Play. Open source.">
+<meta name="twitter:image" content="https://zombeatzmedia.com/img/modzilla/social-card.png">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try { const t = localStorage.getItem("zb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/modzilla/#app",
+   "name": "Zom's Modzilla",
+   "url": "https://zombeatzmedia.com/modzilla/",
+   "description": "A free, open source mod manager for Linux and the Steam Deck: Nexus Mods and Thunderstore downloads, collections, profiles per game in load order, a conflict check, game tools under Proton, and saves per profile.",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Linux, SteamOS",
+   "downloadUrl": "https://github.com/ZomBeatz/zoms-modzilla/releases/latest",
+   "installUrl": "https://github.com/ZomBeatz/zoms-modzilla/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/modzilla/"
+   },
+   "screenshot": [
+    "https://zombeatzmedia.com/img/modzilla.webp",
+    "https://zombeatzmedia.com/img/modzilla/deck-mode.webp",
+    "https://zombeatzmedia.com/img/modzilla/downloads.webp",
+    "https://zombeatzmedia.com/img/modzilla/games.webp"
+   ],
+   "image": "https://zombeatzmedia.com/img/modzilla/social-card.png",
+   "isAccessibleForFree": true,
+   "license": "https://github.com/ZomBeatz/zoms-modzilla/blob/main/LICENSE",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "author": {
+    "@id": "https://zombeatzmedia.com/#org"
+   },
+   "sameAs": [
+    "https://github.com/ZomBeatz/zoms-modzilla",
+    "https://zombeatz.github.io/zoms-modzilla/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Zom's Modzilla free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, free and open source under the MIT license. There are no ads, no account of its own and no tracking."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need Nexus Mods Premium?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Free accounts click Slow download on the website for each file, as Nexus Mods asks, and Zom's Modzilla opens the pages one after another so it's quick. Premium accounts download without clicks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change my game files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mods go in as links, and any game file a mod replaces is kept and put back when you take the mods out. It never deletes a game file it didn't put there."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with games not on Steam?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Heroic (GOG, Epic, Amazon) and Lutris games are found by themselves, and any other game can be added by hand."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on Windows or macOS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's made for Linux and the Steam Deck."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my Nexus Mods API key safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It stays on your computer, in a file only you can read or in your keyring, and is only ever sent to Nexus Mods."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do mods take no extra space?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They're hard links: the game folder and the library point to the same file on the drive. On different drives they're copied instead."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://zombeatzmedia.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zom's Modzilla",
+     "item": "https://zombeatzmedia.com/modzilla/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" title="ZomBeatz Media home">
+      <img src="/img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
+    </a>
+    <nav aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="https://docs.zombeatzmedia.com/">Guides</a>
+      <a href="https://github.com/ZomBeatz">GitHub</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span>›</span><b>Zom&#x27;s Modzilla</b></nav>
+      <div class="app-name"><img src="/img/modzilla-icon.svg" alt="" width="56" height="56"><b>Zom&#x27;s Modzilla</b></div>
+      <h1>A mod manager made for Linux and the Steam Deck</h1>
+      <p class="lede">Zom's Modzilla downloads mods from Nexus Mods and Thunderstore, keeps them in a tidy library, and puts a profile's mods into a game when you press Play, then takes them out again. It checks for conflicts by itself and helps when a game won't start.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://github.com/ZomBeatz/zoms-modzilla/releases/latest">Download</a>
+        <a class="btn on-dark" href="https://zombeatz.github.io/zoms-modzilla/">Try the demo</a>
+        <a class="btn on-dark" href="https://docs.zombeatzmedia.com/modzilla/">Guide</a>
+      </div>
+      <p class="platforms">Steam Deck · Ubuntu, Mint, Pop!_OS, Debian · Fedora, Nobara, openSUSE · Arch, CachyOS, Bazzite and more</p>
+      <!--stats:ZomBeatz/zoms-modzilla-->
+      <div class="hero-shot"><img src="/img/modzilla.webp" alt="The Zom&#x27;s Modzilla mod library" width="1280" height="800" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="what">
+    <h2 id="what">What you can do with Zom&#x27;s Modzilla</h2>
+    <div class="grid three">
+        <div class="tile"><h3>Download mods</h3><p>One at a time, several at once, or a whole collection. Downloads pick up again after a dropped connection, a restart or sleep.</p></div>
+        <div class="tile"><h3>Profiles and Play</h3><p>Sets of mods per game, in load order. Play puts them in and starts the game; your game files come back when you take them out.</p></div>
+        <div class="tile"><h3>A conflict check</h3><p>Which mods overwrite which files, missing requirements and masters, and loaders that need a launch option under Proton.</p></div>
+        <div class="tile"><h3>Game tools</h3><p>Script extenders started from Steam, Visual C++ and .NET in the Proton prefix, xEdit, Nemesis, UE4SS and ReShade.</p></div>
+        <div class="tile"><h3>Thunderstore too</h3><p>Mods for 340+ games like Valheim and Lethal Company, with r2modman profiles brought across.</p></div>
+        <div class="tile"><h3>Saves per profile</h3><p>Each profile keeps its own saves, with snapshots before you try risky mods.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="look">
+    <h2 id="look">A closer look</h2>
+    <div class="gallery">
+      <figure><img src="/img/modzilla/deck-mode.webp" alt="Zom&#x27;s Modzilla in Deck mode on a Steam Deck" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Deck mode: bigger buttons and the controller&#x27;s hints.</figcaption></figure>
+      <figure><img src="/img/modzilla/downloads.webp" alt="The downloads page in Zom&#x27;s Modzilla" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Downloads: queued, resumed and unpacked for you.</figcaption></figure>
+      <figure><img src="/img/modzilla/games.webp" alt="The games page in Zom&#x27;s Modzilla" width="1280" height="800" loading="lazy" decoding="async"><figcaption>Games: Steam, Heroic and Lutris games found by themselves.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="runs">
+    <div class="wrap">
+      <h2 id="runs">Where it runs</h2>
+      <ul class="runs">
+        <li><b>Steam Deck</b>The AppImage, set up in Desktop Mode, then used in Game Mode with the controller.</li>
+        <li><b>Ubuntu, Linux Mint, Pop!_OS, Debian, Zorin</b>The .deb package.</li>
+        <li><b>Fedora, Nobara, openSUSE</b>The .rpm package.</li>
+        <li><b>Arch, CachyOS, Manjaro, Bazzite and others</b>The AppImage.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap prose" aria-labelledby="switch">
+    <h2 id="switch">Coming from Vortex, Mod Organizer 2 or r2modman</h2>
+    <p>Vortex and Mod Organizer 2 are made for Windows. Zom's Modzilla is made for Linux, with Proton in mind: it knows about the prefix, launch options and running Windows modding tools inside it.</p>
+    <p>Mod Organizer 2 and r2modman profiles come across as profiles, and Vortex's mods can be added as your own files. <a href="/modzilla/steam-deck-mod-manager/">Modding on the Steam Deck and Linux</a> covers setting it all up.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Is Zom&#x27;s Modzilla free?</summary><p>Yes, free and open source under the MIT license. There are no ads, no account of its own and no tracking.</p></details>
+      <details><summary>Do I need Nexus Mods Premium?</summary><p>No. Free accounts click Slow download on the website for each file, as Nexus Mods asks, and Zom's Modzilla opens the pages one after another so it's quick. Premium accounts download without clicks.</p></details>
+      <details><summary>Does it change my game files?</summary><p>Mods go in as links, and any game file a mod replaces is kept and put back when you take the mods out. It never deletes a game file it didn't put there.</p></details>
+      <details><summary>Does it work with games not on Steam?</summary><p>Yes. Heroic (GOG, Epic, Amazon) and Lutris games are found by themselves, and any other game can be added by hand.</p></details>
+      <details><summary>Does it work on Windows or macOS?</summary><p>No. It's made for Linux and the Steam Deck.</p></details>
+      <details><summary>Is my Nexus Mods API key safe?</summary><p>It stays on your computer, in a file only you can read or in your keyring, and is only ever sent to Nexus Mods.</p></details>
+      <details><summary>Why do mods take no extra space?</summary><p>They're hard links: the game folder and the library point to the same file on the drive. On different drives they're copied instead.</p></details>
+    </div>
+    <a class="more-link" href="https://docs.zombeatzmedia.com/modzilla/">Read the full Zom&#x27;s Modzilla guide</a>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more">
+    <h2 id="more">More free tools from ZomBeatz Media</h2>
+    <div class="next">
+      <a class="card-link" href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="44" height="44"><span><b>Zomello</b><small>Offline kanban planner</small></span></a>
+      <a class="card-link" href="/harm/"><img src="/img/harm-icon.svg" alt="" width="44" height="44"><span><b>Zom&#x27;s HaRM</b><small>Home lab hardware and rack manager</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="All pages">
+      <div><h2>Apps</h2><ul>
+        <li><a href="/zomello/">Zomello</a></li>
+        <li><a href="/harm/">Zom's HaRM</a></li>
+        <li><a href="/modzilla/">Zom's Modzilla</a></li>
+      </ul></div>
+      <div><h2>Help with</h2><ul>
+        <li><a href="/zomello/trello-alternative/">An offline Trello alternative</a></li>
+        <li><a href="/harm/home-lab-inventory/">Home lab inventory</a></li>
+        <li><a href="/modzilla/steam-deck-mod-manager/">Mods on the Steam Deck</a></li>
+      </ul></div>
+      <div><h2>More</h2><ul>
+        <li><a href="https://docs.zombeatzmedia.com/">Guides</a></li>
+        <li><a href="https://github.com/ZomBeatz">GitHub</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></div>
+    </nav>
+    <div class="foot-row">
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set="system">Match my computer</button>
+        <button type="button" data-set="light">Light</button>
+        <button type="button" data-set="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
