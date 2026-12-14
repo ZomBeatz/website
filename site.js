@@ -70,7 +70,9 @@
   const byRepo = {};
   spots.forEach((el) => (byRepo[el.dataset.repo] ||= []).push(el));
   for (const [repo, els] of Object.entries(byRepo)) {
-    load(repo).then((s) => els.forEach((el) => {
+    load(repo).then((fresh) => els.forEach((el) => {
+      // Docker pulls of the server images, counted when the page was published (the browser can't read them).
+      const s = { ...fresh, downloads: fresh.downloads + Number(el.dataset.pulls || 0) };
       if (el.matches("ul.stats")) { const h = full(repo, s); if (h) el.innerHTML = h; }
       else { const a = el.querySelector("a"), t = compact(s); if (a && t) a.innerHTML = t; }
     })).catch(() => {}); // GitHub busy or offline: keep the numbers from when the page was published

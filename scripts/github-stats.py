@@ -28,13 +28,33 @@ def get(url):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
+# Server images on GitHub's container registry. Their pulls count as downloads too, so every
+# download number on the site is the same one. The registry has no public API for this, so it's
+# read from the package's page; if that fails, the release downloads still show.
+DOCKER = {"ZomBeatz/Zomello": ["zomello-server"], "ZomBeatz/Zoms-HaRM": ["zoms-harm"]}
+
+def docker_pulls(repo):
+    total = 0
+    for package in DOCKER.get(repo, []):
+        try:
+            req = urllib.request.Request(f"https://github.com/{repo}/pkgs/container/{package}", headers={"User-Agent": "zombeatzmedia-site"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.read().decode()))
+            m = re.search(r"Total downloads ([\d.,]+)\s*([kKmM]?)", text)
+            if m:
+                total += int(float(m.group(1).replace(",", "")) * {"k": 1e3, "m": 1e6}.get(m.group(2).lower(), 1))
+        except Exception as e:
+            print(f"Couldn't read Docker pulls for {package}: {e}", file=sys.stderr)
+    return total
+
 def stats(repo):
     info = get(f"https://api.github.com/repos/{repo}")
     releases = [r for r in get(f"https://api.github.com/repos/{repo}/releases?per_page=100") if not r["draft"]]
     downloads = sum(a["download_count"] for r in releases for a in r["assets"] if not a["name"].endswith(NOT_DOWNLOADS))
+    pulls = docker_pulls(repo)
     latest = next((r for r in releases if not r["prerelease"]), releases[0] if releases else None)
     return {
-        "stars": info["stargazers_count"], "forks": info["forks_count"], "downloads": downloads,
+        "stars": info["stargazers_count"], "forks": info["forks_count"], "downloads": downloads + pulls, "pulls": pulls,
         "version": latest["tag_name"].lstrip("v") if latest else None,
         "released": latest["published_at"][:10] if latest else None,
         "license": (info.get("license") or {}).get("spdx_id"),
@@ -67,7 +87,7 @@ def full_row(repo, s):
         items.append(f'<a href="{gh}/forks">{ICON["fork"]}<b>{nice_num(s["forks"])}</b> forks</a>')
     if s["license"] and s["license"] != "NOASSERTION":
         items.append(f'<a class="stat-license" href="{gh}">Open source · {html.escape(s["license"])} license</a>')
-    return f'<ul class="stats" aria-label="On GitHub" data-repo="{repo}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else ""
+    return f'<ul class="stats" aria-label="On GitHub" data-repo="{repo}" data-pulls="{s.get('pulls', 0)}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else ""
 
 def compact(repo, s):
     bits = []
@@ -77,7 +97,7 @@ def compact(repo, s):
         bits.append(f"{nice_num(s['stars'])} stars")
     if s["downloads"] >= SHOW_FROM["downloads"]:
         bits.append(f"{nice_num(s['downloads'])} downloads")
-    return f'<p class="stats-line" data-repo="{repo}"><a href="https://github.com/{repo}">{" · ".join(bits)}</a></p>' if bits else ""
+    return f'<p class="stats-line" data-repo="{repo}" data-pulls="{s.get('pulls', 0)}"><a href="https://github.com/{repo}">{" · ".join(bits)}</a></p>' if bits else ""
 
 def main(folder):
     pages = glob.glob(os.path.join(folder, "**", "*.html"), recursive=True)
