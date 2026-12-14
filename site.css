@@ -15,7 +15,8 @@ a { color: var(--zb-accent); }
 h1, h2, h3 { line-height: 1.2; margin: 0; }
 :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--zb-accent-soft), 0 0 0 1px var(--zb-accent); border-radius: var(--zb-radius-sm); }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--zb-space-5); }
+:root { --section: clamp(56px, 8vw, 96px); }   /* one gap between every section */
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--zb-space-5); }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--zb-surface); padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; }
 
@@ -53,52 +54,55 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
     radial-gradient(900px 400px at 85% -10%, #2580c355, transparent 70%),
     radial-gradient(600px 300px at 10% 110%, #ec6a3f22, transparent 70%),
     linear-gradient(180deg, #0b1020, #152a66 60%, #1e3a8a);
-  padding: 72px 0 80px;
+  padding: var(--section) 0;
 }
 .hero h1 { font: 800 clamp(34px, 5.4vw, 56px) / 1.1 var(--zb-font-brand); max-width: 16ch; }
 .lede { font-size: clamp(17px, 2vw, 20px); color: #d6dbe8; max-width: 60ch; margin: var(--zb-space-5) 0 0; }
 .ctas { display: flex; gap: var(--zb-space-3); flex-wrap: wrap; margin-top: var(--zb-space-6); }
-.facts { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--zb-space-3); }
+.facts { list-style: none; padding: 0; margin: var(--zb-space-6) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--zb-space-3); }
 .facts li { background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: var(--zb-radius); padding: 14px 16px; color: #c9d0e0; font-size: 15px; }
-.facts b { color: #fff; display: block; font-size: 16px; }
+.facts b { color: #fff; display: block; font-size: 16px; margin-bottom: 2px; }
 
 /* Apps */
-.apps { padding-top: 80px; padding-bottom: 40px; }
-.apps > h2, .values h2, .contact h2 { font-size: clamp(26px, 3.2vw, 32px); margin-bottom: var(--zb-space-6); }
+.apps { padding-top: var(--section); padding-bottom: var(--section); }
+.apps > h2, .values h2, .contact h2 { font: 800 clamp(26px, 3.2vw, 34px) / 1.2 var(--zb-font-brand); margin-bottom: var(--zb-space-6); }
 .app {
-  display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center;
-  padding: 40px 0; border-top: 1px solid var(--zb-border);
+  display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center;
+  padding: 56px 0; border-top: 1px solid var(--zb-border);
 }
+.app:last-of-type { padding-bottom: 0; }
+/* Rows alternate sides, but the screenshot always gets the wide column. */
+.app:nth-of-type(even) { grid-template-columns: 7fr 5fr; }
 .app:nth-of-type(even) .app-text { order: 2; }
 .app-name { display: flex; align-items: center; gap: 14px; }
 .app-name img { border-radius: var(--zb-radius-icon); }
 .app h3 { font: 800 28px var(--zb-font-brand); }
-.app-what { color: var(--zb-accent); font-weight: 600; margin: 10px 0 4px; }
+.app-what { color: var(--zb-accent); font-weight: 600; margin: var(--zb-space-3) 0 var(--zb-space-2); }
 .app p { margin: 8px 0; color: var(--zb-text-2); }
 .app .platforms { color: var(--zb-muted); font-size: 14px; }
-.app-links { display: flex; flex-wrap: wrap; gap: var(--zb-space-2); margin-top: var(--zb-space-4); }
+.app-links { display: flex; flex-wrap: wrap; gap: var(--zb-space-2); margin-top: var(--zb-space-5); }
 .shot { display: block; border-radius: var(--zb-radius); overflow: hidden; box-shadow: var(--zb-shadow-lg); border: 1px solid var(--zb-border); transition: transform .2s; }
 .shot:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { .shot, .shot:hover { transition: none; transform: none; } }
 
 /* Values */
-.values { background: var(--zb-surface-2); padding: 72px 0; margin-top: 40px; }
+.values { background: var(--zb-surface-2); padding: var(--section) 0; }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--zb-space-4); }
 /* Four items: 4 across, then 2, then 1. Never 3 with one left over. */
 @media (max-width: 1000px) { .facts, .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .facts, .grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 .tile { background: var(--zb-surface); border-radius: var(--zb-radius); box-shadow: var(--zb-shadow); padding: 20px; }
 .tile h3 { font-size: 17px; margin-bottom: 6px; }
 .tile h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--zb-orange); margin-right: 10px; vertical-align: middle; }
 .tile p { margin: 0; color: var(--zb-text-2); font-size: 15px; }
 
 /* Contact */
-.contact { padding-top: 80px; padding-bottom: 80px; text-align: center; }
+.contact { padding-top: var(--section); padding-bottom: var(--section); text-align: center; }
 .contact h2 { margin-bottom: var(--zb-space-3); }
 .contact p { color: var(--zb-text-2); margin: 0 auto var(--zb-space-5); max-width: 50ch; }
 
 /* Footer */
-.foot { border-top: 1px solid var(--zb-border); padding: 24px 0; font-size: 14px; color: var(--zb-muted); }
+.foot { border-top: 1px solid var(--zb-border); padding: var(--zb-space-5) 0; font-size: 14px; color: var(--zb-muted); }
 .foot-row { display: flex; justify-content: space-between; align-items: center; gap: var(--zb-space-4); flex-wrap: wrap; }
 .foot p { margin: 0; }
 .foot a { color: var(--zb-text-2); }
@@ -109,13 +113,21 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 
 /* Phones and narrow windows */
 @media (max-width: 860px) {
-  .app { grid-template-columns: 1fr; gap: 24px; }
+  .app, .app:nth-of-type(even) { grid-template-columns: 1fr; gap: var(--zb-space-5); padding: 40px 0; }
   .app:nth-of-type(even) .app-text { order: 0; }
-  .hero { padding: 48px 0 56px; }
-  .top nav a { padding: 8px 8px; }
+  .app:last-of-type { padding-bottom: 0; }
+  .top nav a { padding: 8px 10px; }
 }
 @media (max-width: 520px) {
-  .wrap { padding: 0 var(--zb-space-4); }
-  .top nav { width: 100%; justify-content: space-between; padding-bottom: 8px; }
+  .wrap { padding-inline: var(--zb-space-4); }
+  /* Phone header: logo on its own line, links in a tidy row under it, lined up with the page edge. */
+  .top-row { gap: 0; padding-top: 6px; }
+  .top nav { width: 100%; gap: 0; margin: 0 -10px; padding-bottom: 6px; }
+  .top nav a { padding: 10px; font-size: 15px; }
+  .hero h1 { max-width: none; }
+  .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .facts li { padding: 12px 14px; font-size: 14px; }
+  .app h3 { font-size: 24px; }
   .app-links .btn { flex: 1 1 auto; justify-content: center; }
+  .foot-row { justify-content: center; text-align: center; }
 }

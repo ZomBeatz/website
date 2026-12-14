@@ -3,18 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZomBeatz Media: free tools that keep your data with you</title>
-<meta name="description" content="ZomBeatz Media makes free, open source apps that run on your own devices: Zomello, the kanban planner; Zom's HaRM, the home lab manager; Zom's MRP, the helicopter mission planner; and Zom's Modzilla, the mod manager for Linux.">
+<title>ZomBeatz Media: free, open source apps that work offline</title>
+<meta name="description" content="Free, open source apps with no account and no cloud: Zomello kanban planner, Zom's HaRM home lab manager, Zom's MRP mission planner and Zom's Modzilla mod manager.">
 <link rel="canonical" href="https://zombeatzmedia.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZomBeatz Media">
-<meta property="og:title" content="ZomBeatz Media: free tools that keep your data with you">
-<meta property="og:description" content="Free, open source apps with no account and no cloud: a planner, a home lab manager, a mission planner and a mod manager.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ZomBeatz Media: free, open source apps that work offline">
+<meta property="og:description" content="Free, open source apps that run on your own devices. No account, no cloud, no tracking.">
 <meta property="og:url" content="https://zombeatzmedia.com/">
-<meta property="og:image" content="https://zombeatzmedia.com/img/zomello.png">
+<meta property="og:image" content="https://zombeatzmedia.com/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZomBeatz Media: free tools that keep your data with you">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZomBeatz Media: free, open source apps that work offline">
+<meta name="twitter:description" content="Free, open source apps that run on your own devices. No account, no cloud, no tracking.">
+<meta name="twitter:image" content="https://zombeatzmedia.com/img/social-card.png">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" type="image/svg+xml" href="img/zombeatz-icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>
   // Apply the saved theme before the page draws, so there's no flash of the wrong one.
   try { const t = localStorage.getItem("zb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
@@ -23,13 +33,126 @@
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "ZomBeatz Media",
-  "url": "https://zombeatzmedia.com/",
-  "logo": "https://zombeatzmedia.com/img/logo-large.png",
-  "email": "info@zombeatzmedia.com",
-  "sameAs": ["https://github.com/ZomBeatz", "https://docs.zombeatzmedia.com/"]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://zombeatzmedia.com/#org",
+   "name": "ZomBeatz Media",
+   "url": "https://zombeatzmedia.com/",
+   "logo": "https://zombeatzmedia.com/img/logo-large.png",
+   "email": "info@zombeatzmedia.com",
+   "sameAs": [
+    "https://github.com/ZomBeatz",
+    "https://docs.zombeatzmedia.com/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://zombeatzmedia.com/#site",
+   "name": "ZomBeatz Media",
+   "url": "https://zombeatzmedia.com/",
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/#zomello",
+   "name": "Zomello",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows, Linux, Android, iOS, iPadOS",
+   "description": "A free, open source kanban planner that works offline, with a calendar, timeline, charts, checklists and reminders.",
+   "url": "https://zombeatz.github.io/Zomello/",
+   "downloadUrl": "https://docs.zombeatzmedia.com/zomello/installing",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/zomello/"
+   },
+   "screenshot": "https://zombeatzmedia.com/img/zomello.webp",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/#harm",
+   "name": "Zom's HaRM",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows, Linux, Docker",
+   "description": "A free hardware and rack manager for home labs: devices, parts, cabling, networks, VMs and encrypted logins, with SSH, RDP and VNC built in.",
+   "url": "https://zombeatz.github.io/Zoms-HaRM/",
+   "downloadUrl": "https://github.com/ZomBeatz/Zoms-HaRM/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/harm/"
+   },
+   "screenshot": "https://zombeatzmedia.com/img/harm.webp",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/#mrp",
+   "name": "Zom's MRP",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "description": "A free helicopter mission planner for aircraft, crews, hitches, maintenance, inspections and training.",
+   "url": "https://zombeatz.github.io/Zoms_MRP/",
+   "downloadUrl": "https://github.com/ZomBeatz/Zoms_MRP/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/mrp/"
+   },
+   "screenshot": "https://zombeatzmedia.com/img/mrp.webp",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://zombeatzmedia.com/#modzilla",
+   "name": "Zom's Modzilla",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Linux, SteamOS",
+   "description": "A free mod manager for Linux and the Steam Deck that downloads from Nexus Mods and Thunderstore and checks for conflicts.",
+   "url": "https://zombeatz.github.io/zoms-modzilla/",
+   "downloadUrl": "https://github.com/ZomBeatz/zoms-modzilla/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://docs.zombeatzmedia.com/modzilla/"
+   },
+   "screenshot": "https://zombeatzmedia.com/img/modzilla.webp",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://zombeatzmedia.com/#org"
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -39,7 +162,7 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" title="ZomBeatz Media home">
-      <img src="img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48">
+      <img src="img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
     </a>
     <nav aria-label="Main">
       <a href="#apps">Apps</a>
@@ -71,10 +194,10 @@
   <section id="apps" class="apps wrap" aria-labelledby="apps-title">
     <h2 id="apps-title">The apps</h2>
 
-    <article class="app">
+    <article class="app" id="zomello">
       <div class="app-text">
         <div class="app-name"><img src="img/zomello-icon.svg" alt="" width="48" height="48"><h3>Zomello</h3></div>
-        <p class="app-what">Kanban planner</p>
+        <p class="app-what">Offline kanban planner</p>
         <p>Your planner, on your own computer. Boards of cards you drag along as work moves, with a calendar, timeline, charts, checklists and reminders. Share boards with the people at home, or run your own Zomello Server.</p>
         <p class="platforms">Windows · Linux · Android · iPhone and iPad</p>
         <div class="app-links">
@@ -83,13 +206,13 @@
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/zomello/">Guide</a>
         </div>
       </div>
-      <a class="shot" href="https://zombeatz.github.io/Zomello/"><img src="img/zomello.png" alt="A Zomello board with buckets of cards" width="1600" height="1000" loading="lazy"></a>
+      <a class="shot" href="https://zombeatz.github.io/Zomello/"><img src="img/zomello.webp" alt="A Zomello board with buckets of cards" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
 
-    <article class="app">
+    <article class="app" id="harm">
       <div class="app-text">
         <div class="app-name"><img src="img/harm-icon.svg" alt="" width="48" height="48"><h3>Zom's HaRM</h3></div>
-        <p class="app-what">Hardware and rack manager</p>
+        <p class="app-what">Home lab hardware and rack manager</p>
         <p>Everything in your home lab in one place: where each device lives, what's inside it, how it's cabled and networked, and how to log in. Spare parts, VMs, encrypted logins, and SSH, RDP and VNC built in.</p>
         <p class="platforms">Windows · Linux · Docker · phone over your Wi‑Fi</p>
         <div class="app-links">
@@ -98,10 +221,10 @@
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/harm/">Guide</a>
         </div>
       </div>
-      <a class="shot" href="https://zombeatz.github.io/Zoms-HaRM/"><img src="img/harm.png" alt="A rack drawn in Zom's HaRM, with servers and their drive bays" width="1600" height="1000" loading="lazy"></a>
+      <a class="shot" href="https://zombeatz.github.io/Zoms-HaRM/"><img src="img/harm.webp" alt="A rack drawn in Zom's HaRM, with servers and their drive bays" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
 
-    <article class="app">
+    <article class="app" id="mrp">
       <div class="app-text">
         <div class="app-name"><img src="img/mrp-icon.svg" alt="" width="48" height="48"><h3>Zom's MRP</h3></div>
         <p class="app-what">Helicopter mission planner</p>
@@ -113,10 +236,10 @@
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/mrp/">Guide</a>
         </div>
       </div>
-      <a class="shot" href="https://zombeatz.github.io/Zoms_MRP/"><img src="img/mrp.png" alt="The Zom's MRP overview of aircraft and crews" width="1600" height="1000" loading="lazy"></a>
+      <a class="shot" href="https://zombeatz.github.io/Zoms_MRP/"><img src="img/mrp.webp" alt="The Zom's MRP overview of aircraft and crews" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
 
-    <article class="app">
+    <article class="app" id="modzilla">
       <div class="app-text">
         <div class="app-name"><img src="img/modzilla-icon.svg" alt="" width="48" height="48"><h3>Zom's Modzilla</h3></div>
         <p class="app-what">Mod manager for Linux and the Steam Deck</p>
@@ -128,7 +251,7 @@
           <a class="btn ghost" href="https://docs.zombeatzmedia.com/modzilla/">Guide</a>
         </div>
       </div>
-      <a class="shot" href="https://zombeatz.github.io/zoms-modzilla/"><img src="img/modzilla.png" alt="The Zom's Modzilla mod library" width="1600" height="1000" loading="lazy"></a>
+      <a class="shot" href="https://zombeatz.github.io/zoms-modzilla/"><img src="img/modzilla.webp" alt="The Zom's Modzilla mod library" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
   </section>
 
