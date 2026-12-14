@@ -76,3 +76,10 @@
     })).catch(() => {}); // GitHub busy or offline: keep the numbers from when the page was published
   }
 })();
+
+// Apps menu: close it when you tap elsewhere, press Escape, or pick a page.
+(() => {
+  const menus = document.querySelectorAll("details.menu");
+  document.addEventListener("click", (e) => menus.forEach((m) => { if (m.open && !m.contains(e.target)) m.open = false; }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } }); });
+})();

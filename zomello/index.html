@@ -164,7 +164,14 @@
       <img src="/img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
     </a>
     <nav aria-label="Main">
-      <a href="/#apps">Apps</a>
+      <details class="menu">
+        <summary>Apps</summary>
+        <div class="menu-panel">
+          <a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a>
+          <a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a>
+          <a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a>
+        </div>
+      </details>
       <a href="https://docs.zombeatzmedia.com/">Guides</a>
       <a href="https://github.com/ZomBeatz">GitHub</a>
       <a href="/#contact">Contact</a>
@@ -187,6 +194,21 @@
       <p class="platforms">Windows · Mac · Linux · Android · iPhone and iPad · your own server</p>
       <!--stats:ZomBeatz/Zomello-->
       <div class="hero-shot"><img src="/img/zomello.webp" alt="A Zomello board with buckets of cards" width="1280" height="800" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="wrap"><aside class="notice" aria-label="Still in development"><b>Still in development.</b> Zomello is ready to use and gets better with every version, but some features are still being finished and things can change between versions. Keep a backup of anything important, and <a href="/#contact">tell us what you find</a>.</aside></div>
+
+  <section class="section wrap" aria-labelledby="beta">
+    <div class="beta">
+      <div>
+        <h2 id="beta">Help bring Zomello to Google Play</h2>
+        <p>Before Zomello can go live on Google Play, Google asks for a group of people to test it on their own phones and tablets for 14 days. It's free, a few minutes a day is plenty, and you get the app first. Tell us what works and what doesn't, and it keeps working and updating from the store afterwards.</p>
+      </div>
+      <div class="beta-actions">
+        <a class="btn primary" href="https://forms.gle/q9XuPyY55MmLki9BA">Sign up to test</a>
+        <a class="btn" href="https://docs.zombeatzmedia.com/zomello/help-test">What's involved</a>
+      </div>
     </div>
   </section>
 
@@ -218,7 +240,7 @@
         <li><b>Windows 10 and 11</b>An installer, or a portable version with nothing to install.</li>
         <li><b>Mac</b>One app for Apple silicon and Intel, macOS 11 or newer.</li>
         <li><b>Linux</b>The usual packages from the latest release.</li>
-        <li><b>Android</b>The APK from the latest release. Google Play is coming soon.</li>
+        <li><b>Android</b>The APK from the latest release. Google Play is next: <a href="https://docs.zombeatzmedia.com/zomello/help-test">join the beta</a> to help get it there.</li>
         <li><b>iPhone and iPad</b>From the <a href="https://apps.apple.com/app/zomello/id6826080954">App Store</a>.</li>
         <li><b>Your own server</b>Zomello Server, with Docker or without, for shared boards: <a href="https://docs.zombeatzmedia.com/zomello/server">setting it up</a>.</li>
       </ul>
@@ -274,7 +296,7 @@
       </ul></div>
     </nav>
     <div class="foot-row">
-      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a><br><span class="dev-line">Our apps are in active development, so some features may still be unfinished.</span></p>
       <div class="theme" role="group" aria-label="Theme">
         <button type="button" data-set="system">Match my computer</button>
         <button type="button" data-set="light">Light</button>

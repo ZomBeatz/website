@@ -94,10 +94,17 @@
       <img src="img/logo-on-dark.png" alt="ZomBeatz Media" width="235" height="48" fetchpriority="high">
     </a>
     <nav aria-label="Main">
-      <a href="#apps">Apps</a>
+      <details class="menu">
+        <summary>Apps</summary>
+        <div class="menu-panel">
+          <a href="/zomello/"><img src="/img/zomello-icon.svg" alt="" width="36" height="36"><span><b>Zomello</b><small>Offline kanban planner</small></span></a>
+          <a href="/harm/"><img src="/img/harm-icon.svg" alt="" width="36" height="36"><span><b>Zom's HaRM</b><small>Home lab and rack manager</small></span></a>
+          <a href="/modzilla/"><img src="/img/modzilla-icon.svg" alt="" width="36" height="36"><span><b>Zom's Modzilla</b><small>Mod manager for Linux and Steam Deck</small></span></a>
+        </div>
+      </details>
       <a href="https://docs.zombeatzmedia.com/">Guides</a>
       <a href="https://github.com/ZomBeatz">GitHub</a>
-      <a href="#contact">Contact</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -122,6 +129,7 @@
 
   <section id="apps" class="apps wrap" aria-labelledby="apps-title">
     <h2 id="apps-title">The apps</h2>
+    <aside class="notice" aria-label="Still in development"><b>Still in development.</b> Every app here is ready to use and gets better with each version, but some features are still being finished and things can change between versions. Keep a backup of anything important, and <a href="#contact">tell us what you find</a>.</aside>
 
     <article class="app" id="zomello">
       <div class="app-text">
@@ -129,13 +137,13 @@
         <p class="app-what">Offline kanban planner</p>
         <p>Your planner, on your own computer. Boards of cards you drag along as work moves, with a calendar, timeline, charts, checklists and reminders. Share boards with the people at home, or run your own Zomello Server.</p>
         <p class="platforms">Windows · Mac · Linux · Android · iPhone and iPad</p>
+        <p class="beta-line">On Android? <a href="https://docs.zombeatzmedia.com/zomello/help-test">Join the beta</a> and help bring Zomello to Google Play.</p>
         <!--stats-compact:ZomBeatz/Zomello-->
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/Zomello/">Try the demo</a>
           <a class="btn" href="https://docs.zombeatzmedia.com/zomello/installing">Download</a>
-          <a class="btn ghost" href="https://docs.zombeatzmedia.com/zomello/">Guide</a>
+          <a class="btn learn" href="/zomello/">Learn more <span aria-hidden="true">›</span></a>
         </div>
-        <a class="more-link" href="/zomello/">More about Zomello ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/Zomello/"><img src="img/zomello.webp" alt="A Zomello board with buckets of cards" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
@@ -150,9 +158,8 @@
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/Zoms-HaRM/">Try the demo</a>
           <a class="btn" href="https://github.com/ZomBeatz/Zoms-HaRM/releases/latest">Download</a>
-          <a class="btn ghost" href="https://docs.zombeatzmedia.com/harm/">Guide</a>
+          <a class="btn learn" href="/harm/">Learn more <span aria-hidden="true">›</span></a>
         </div>
-        <a class="more-link" href="/harm/">More about Zom's HaRM ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/Zoms-HaRM/"><img src="img/harm.webp" alt="A rack drawn in Zom's HaRM, with servers and their drive bays" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
@@ -167,9 +174,8 @@
         <div class="app-links">
           <a class="btn primary" href="https://zombeatz.github.io/zoms-modzilla/">Try the demo</a>
           <a class="btn" href="https://github.com/ZomBeatz/zoms-modzilla/releases/latest">Download</a>
-          <a class="btn ghost" href="https://docs.zombeatzmedia.com/modzilla/">Guide</a>
+          <a class="btn learn" href="/modzilla/">Learn more <span aria-hidden="true">›</span></a>
         </div>
-        <a class="more-link" href="/modzilla/">More about Zom's Modzilla ›</a>
       </div>
       <a class="shot" href="https://zombeatz.github.io/zoms-modzilla/"><img src="img/modzilla.webp" alt="The Zom's Modzilla mod library" width="1280" height="800" loading="lazy" decoding="async"></a>
     </article>
@@ -214,7 +220,7 @@
       </ul></div>
     </nav>
     <div class="foot-row">
-      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a></p>
+      <p>© ZomBeatz Media · <a href="https://zombeatz.github.io/Zomello/privacy.html">Privacy</a><br><span class="dev-line">Our apps are in active development, so some features may still be unfinished.</span></p>
       <div class="theme" role="group" aria-label="Theme">
         <button type="button" data-set="system">Match my computer</button>
         <button type="button" data-set="light">Light</button>
