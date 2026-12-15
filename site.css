@@ -100,6 +100,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 .contact { padding-top: var(--section); padding-bottom: var(--section); text-align: center; }
 .contact h2 { margin-bottom: var(--zb-space-3); }
 .contact p { color: var(--zb-text-2); margin: 0 auto var(--zb-space-5); max-width: 50ch; }
+.contact-actions { display: flex; gap: var(--zb-space-3); justify-content: center; flex-wrap: wrap; }
 
 /* Footer */
 .foot { border-top: 1px solid var(--zb-border); padding: var(--zb-space-5) 0; font-size: 14px; color: var(--zb-muted); }
@@ -122,8 +123,8 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
   .wrap { padding-inline: var(--zb-space-4); }
   /* Phone header: logo on its own line, links in a tidy row under it, lined up with the page edge. */
   .top-row { gap: 0; padding-top: 6px; }
-  .top nav { width: 100%; gap: 0; margin: 0 -10px; padding-bottom: 6px; }
-  .top nav a { padding: 10px; font-size: 15px; }
+  .top nav { width: 100%; gap: 0; margin: 0 -8px; padding-bottom: 6px; }
+  .top nav a { padding: 10px 8px; font-size: 15px; }
   .hero h1 { max-width: none; }
   .ctas .btn { flex: 1 1 auto; justify-content: center; }
   .facts li { padding: 12px 14px; font-size: 14px; }
@@ -267,7 +268,7 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .menu-panel small { display: block; color: var(--zb-text-2); font-size: 13px; }
 @media (max-width: 520px) {
   .menu { position: static; }
-  .menu summary { padding: 10px; font-size: 15px; }
+  .menu summary { padding: 10px 8px; font-size: 15px; }
   .top-row { position: relative; }
   .menu-panel { left: var(--zb-space-4); right: var(--zb-space-4); width: auto; top: auto; margin-top: 4px; }
 }
