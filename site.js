@@ -131,3 +131,18 @@
     if (!takenOver) timer = setInterval(tick, 5000);
   });
 })();
+
+// "Join the Discord · 12 online": live count from the server's public widget. Shown only once
+// a few people are around, so a quiet moment doesn't make the server look empty.
+(() => {
+  const spots = document.querySelectorAll("[data-discord-online]");
+  if (!spots.length) return;
+  fetch("https://discord.com/api/guilds/1582280083597426752/widget.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const n = d && d.presence_count;
+      if (!n || n < 3) return;
+      spots.forEach((s) => { s.textContent = ` · ${n} online`; s.hidden = false; });
+    })
+    .catch(() => {});
+})();

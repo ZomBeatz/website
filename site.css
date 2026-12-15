@@ -391,3 +391,4 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 }
 #so-far + .numbers, .section .numbers { margin-top: var(--zb-space-4); }
 .section .numbers + .more-link { display: inline-block; margin-top: var(--zb-space-4); }
+.discord-online { font-weight: 500; opacity: .85; }
