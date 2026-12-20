@@ -43,3 +43,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing, Yandex and the other IndexNow search engines that the pages changed, so they visit
+      # again within hours. The key file (f2002a4704094e8c38d809cd66d3bcca.txt) is meant to be public. Skipped on the daily run,
+      # which only refreshes the GitHub numbers.
+      - name: Ping search engines (IndexNow)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        run: |
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          curl -sS -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"zombeatzmedia.com\",\"key\":\"f2002a4704094e8c38d809cd66d3bcca\",\"keyLocation\":\"https://zombeatzmedia.com/f2002a4704094e8c38d809cd66d3bcca.txt\",\"urlList\":$urls}"
