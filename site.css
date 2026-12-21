@@ -394,7 +394,7 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .discord-online { font-weight: 500; opacity: .85; }
 
 /* Support: the heart button in the header, the line under each Download button, and the section on the home page.
-   Every link goes to /#support, so a new way to give (Ko-fi, for one) only needs adding in that section. */
+   Every link goes to /#support, so a new way to give only needs adding in that section. */
 .heart { width: 16px; height: 16px; fill: var(--zb-orange); flex: none; }
 .top .support-btn { order: 3; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #ffffff40; background: #ffffff14; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .top .support-btn:hover { background: #ffffff26; }
@@ -411,6 +411,7 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 .support-options { display: flex; gap: var(--zb-space-3); justify-content: center; flex-wrap: wrap; }
 .support-options .btn { gap: 8px; }
 .support-options .btn.primary .heart { fill: currentColor; }
+.cup { width: 18px; height: 18px; fill: var(--zb-orange); flex: none; }
 .support .support-note { font-size: 14px; color: var(--zb-muted); margin: var(--zb-space-3) auto 0; }
 .support + .contact { margin-top: calc(var(--section) * .6); padding-top: calc(var(--section) * .6); border-top: 1px solid var(--zb-border); }
 .app .support-line { color: var(--zb-muted); margin: var(--zb-space-3) 0 0; }
