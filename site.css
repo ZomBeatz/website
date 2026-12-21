@@ -392,3 +392,31 @@ table.compare { border-collapse: collapse; width: 100%; min-width: 520px; font-s
 #so-far + .numbers, .section .numbers { margin-top: var(--zb-space-4); }
 .section .numbers + .more-link { display: inline-block; margin-top: var(--zb-space-4); }
 .discord-online { font-weight: 500; opacity: .85; }
+
+/* Support: the heart button in the header, the line under each Download button, and the section on the home page.
+   Every link goes to /#support, so a new way to give (Ko-fi, for one) only needs adding in that section. */
+.heart { width: 16px; height: 16px; fill: var(--zb-orange); flex: none; }
+.top .support-btn { order: 3; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #ffffff40; background: #ffffff14; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.top .support-btn:hover { background: #ffffff26; }
+.top nav { order: 2; margin-left: auto; }
+.support-line { font-size: 14px; color: var(--zb-muted); margin: var(--zb-space-3) 0 0; }
+.support-line a { color: var(--zb-text-2); }
+.support-line a:hover { color: var(--zb-accent); }
+.hero .support-line { color: #aeb8d0; }
+.hero .support-line a { color: #d6dbe8; }
+.hero .support-line a:hover { color: #fff; }
+.support { padding-top: var(--section); text-align: center; }
+.support h2 { font: 800 clamp(26px, 3.2vw, 34px) / 1.2 var(--zb-font-brand); margin-bottom: var(--zb-space-3); }
+.support p { color: var(--zb-text-2); margin: 0 auto var(--zb-space-5); max-width: 56ch; }
+.support-options { display: flex; gap: var(--zb-space-3); justify-content: center; flex-wrap: wrap; }
+.support-options .btn { gap: 8px; }
+.support-options .btn.primary .heart { fill: currentColor; }
+.support .support-note { font-size: 14px; color: var(--zb-muted); margin: var(--zb-space-3) auto 0; }
+.support + .contact { margin-top: calc(var(--section) * .6); padding-top: calc(var(--section) * .6); border-top: 1px solid var(--zb-border); }
+.app .support-line { color: var(--zb-muted); margin: var(--zb-space-3) 0 0; }
+@media (max-width: 520px) {
+  /* Phone header: the Support button sits beside the logo, and the links stay on one row under them. */
+  .top .support-btn { order: 1; margin-left: auto; padding: 6px 12px; font-size: 14px; }
+  .top nav { order: 2; margin-left: -8px; }
+  .support-options .btn { flex: 1 1 auto; justify-content: center; }
+}
