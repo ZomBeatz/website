@@ -240,7 +240,7 @@ def app_strip(a, zomello_servers):
     """An app page's "so far" section: up to four numbers, leaving out ones too small to say much."""
     tiles = [(fmt(a["downloads"]), "Downloads")]
     if a["name"] == "Zomello":
-        tiles.append((fmt(zomello_servers), "Zomello Servers"))
+        tiles.append((fmt(zomello_servers), "Server Downloads"))
     if a["releases"] > 1:
         tiles.append((fmt(a["releases"]), "Versions So Far"))
     if a["stars"] >= 10:
